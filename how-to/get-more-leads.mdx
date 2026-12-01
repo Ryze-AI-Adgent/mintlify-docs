@@ -1,0 +1,147 @@
+---
+title: "How to get more leads with Ryze"
+sidebarTitle: "Get more leads"
+description: "Connect your ad accounts, CRM and booking tool, launch lead campaigns from the Services templates and see every week which sources bring leads that actually book."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads, Meta Ads and the tools where your leads land — your CRM and Calendly. Then launch a lead campaign from the **Services** templates, follow up every lead fast, and get a weekly **Leads and calls report** that shows cost per lead and how many leads booked. More leads is easy to buy; the point is more leads that turn into booked calls.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Ads, CRM and your booking tool.
+  </Card>
+  <Card title="2. Launch" icon="rocket">
+    A Google Search or Meta lead campaign.
+  </Card>
+  <Card title="3. Measure" icon="calendar-check">
+    Cost per booked call, every week.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Search campaigns for people already looking for your service | Yes, if you run Google |
+| [Meta Ads](/integrations/meta-ads) | Lead form campaigns on Facebook and Instagram | Yes, if you run Meta |
+| [HubSpot](/integrations/hubspot), [Zoho CRM](/integrations/zoho-crm) or Pipedrive | Which leads were followed up and which became customers | Recommended |
+| Calendly | Booked calls, no-shows and the source of each booking | Recommended |
+| [CallRail](/integrations/callrail) | Phone calls as leads, by source | If people call you |
+| [Instantly](/integrations/instantly) | Follow-up sequences for new and quiet leads | Optional |
+
+## Steps
+
+<Steps>
+  <Step title="Connect your ads and the tools where leads land">
+    Open **Integrations** in the sidebar. Connect **Google Ads** and **Meta Ads** under **Advertising**, then your CRM: **HubSpot** is under **Commerce & CMS**, **Pipedrive**, **Zoho CRM** and **Calendly** under **CRM**, **CallRail** under **Analytics**. Pick **Connected** to check that everything shows **Connected**.
+
+    <Frame caption="Integrations → Connected: ads, CRM, booking and call tracking">
+      <img src="/images/how-to/leads-integrations.png" alt="Integrations page filtered to Connected with CallRail, HubSpot, Calendly, Google Ads and Meta Ads" />
+    </Frame>  </Step>
+  <Step title="Make sure leads are counted">
+    Every number below depends on form fills and calls being tracked as conversions. On **Templates**, run **Check that tracking works** from **Just getting started** — see [How to check your conversion tracking](/how-to/check-conversion-tracking).
+  </Step>
+  <Step title="Open the Services collection">
+    On **Templates**, the banner at the top shows collections by business type — a service business sees **A full calendar of booked calls** first. Click **Explore 18 tasks**. Under **What matters most** are the three tasks that move a lead pipeline most:
+
+    - **Define who I should sell to** — your best past clients from the CRM turned into an ideal client profile, with the targeting for ads.
+    - **Cost per booked call** — every lead source tied to the calls it booked in Calendly, with a budget proposal.
+    - **Follow up every lead until they book** — a short sequence for new leads and quiet ones, in your voice.
+
+    <Frame caption="Templates → Services → What matters most">
+      <img src="/images/how-to/leads-services.png" alt="Services collection with Define who I should sell to, Cost per booked call and Follow up every lead until they book" />
+    </Frame>
+  </Step>
+  <Step title="Launch a lead campaign">
+    Scroll down to **Ads** in the same collection. Pick the platform that fits how people buy from you:
+
+    - **Create a Google Search campaign** — for people already searching for your service. Ryze proposes ad groups, keywords, ads, call and booking assets and a starter negative list.
+    - **Create a Meta lead campaign** — for people who don't search yet. Ryze asks who the client is and the budget, then proposes an offer worth answering (an audit, a quote, a guide), the audience, three ads and a lead form with two or three qualifying questions.
+
+    Click the arrow on **Run** and choose **Run once**. The agent panel opens on the right and builds the campaign as a draft for you to check.
+
+    <Frame caption="Templates → Services → Ads: Run once is in the button's menu">
+      <img src="/images/how-to/leads-services-ads.png" alt="Ads tasks in the Services collection with the Run menu open on Create a Meta lead campaign" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Build a Meta lead campaign for my service with a free quote offer and a short qualifying form. Budget $40 a day. Build it as a draft." />
+  </Step>
+  <Step title="Stop paying for leads that never book">
+    In the same **Ads** shelf, **Block searches that never book** finds Google searches that spend and never call or book — jobs, courses, free help — and proposes negatives for you to approve. **Retarget people who visited and left** shows a case study to visitors who didn't book. For the rest of the account, see [How to stop wasting ad spend](/how-to/stop-wasting-ad-spend).
+  </Step>
+  <Step title="Answer every lead fast">
+    Run **Follow up every lead until they book**: Ryze asks for your booking link and what usually stops people from booking, then writes the sequence for new and quiet leads. Nothing is sent until you approve. With [Instantly](/integrations/instantly) connected, the agent can add leads to a campaign there and start it.
+
+    If people drop off before they submit, the **Website** shelf has **Fix my lead form** (fields that make people quit, a shorter form) and **Audit my booking flow** (every step from the ad to a booked call and where people leave).
+  </Step>
+  <Step title="Get the leads report every week">
+    Back on the main **Templates** page, pick the **Ads** chip and type `lead`. On **Leads and calls report**, click the main button **Every week**. Each run groups new leads, form fills and calls by source and campaign, with cost per lead, how many booked, the leads nobody followed up and a comparison with last week.
+
+    <Frame caption="Templates → Ads, search “lead”: Get more leads and Leads and calls report">
+      <img src="/images/how-to/leads-tpl-leads.png" alt="Templates page with the Ads chip and the search lead showing Get more leads with the Run menu open and Leads and calls report" />
+    </Frame>
+
+    <Frame caption="Example result: leads, cost per lead and booked calls by source">
+      <img src="/images/how-to/leads-panel-report.png" alt="AI Marketer panel with a weekly table of leads, cost per lead and booked calls by source" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Reading your accounts and CRM never changes them. When a task wants to create a campaign, add negatives or start a sequence, what happens depends on the approvals button in the message box: **Skip** lets the agent act on its own, **Approve write & delete** asks before every change — see [Tool approvals](/agent/chat#tool-approvals).
+
+To run on autopilot, click the main button on a card instead of **Run once**: **Leads and calls report** and **Block searches that never book** repeat **Every week**, **Cost per booked call** and **Compare Google and Meta for booked calls** **Every month**. Ryze sets each one up as a [scheduled task](/agent/schedules) and sends the result by email or Slack; the card then shows **Active** and **Manage**.
+
+## What you get
+
+- A Google Search or Meta lead campaign built for your service and budget, as a draft you check first
+- A follow-up sequence for new and quiet leads
+- A weekly table of leads, cost per lead and booked calls by source — and the leads nobody called back
+- A monthly view of which platform books calls cheaper and where to move budget
+
+## If it didn't work
+
+- **The report shows leads but no bookings.** Your CRM or Calendly isn't connected, or bookings aren't linked to a source. Connect them and run the report again.
+- **Ad platforms report more leads than your CRM.** Tracking counts something that isn't a lead, such as a page view or a click on the phone number. Run **Check that tracking works**.
+- **Lots of cheap leads, few calls.** The form is too easy or the offer attracts the wrong people. Run **Fix my lead form** and add one or two qualifying questions.
+- **The agent asks which account to use.** More than one ad account is connected. Answer in the panel, or set a default in [Multiple accounts](/integrations/multiple-accounts).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I get more leads from Facebook ads?">
+    Run **Create a Meta lead campaign** from **Templates → Services**: an offer worth answering, three ads and a lead form with two or three qualifying questions. A lead form keeps people on Facebook and Instagram — usually cheaper leads, but weaker ones. Judge it by booked calls in the **Leads and calls report**, not by cost per lead.
+  </Accordion>
+  <Accordion title="Are Google Ads lead form assets worth it?">
+    It depends on whether those leads book. Ask Ryze to compare the leads from your lead form asset with the leads from your site in the same campaigns: cost per lead from Google Ads, and with your CRM connected, how many of each became customers — if your CRM records where a lead came from.
+  </Accordion>
+  <Accordion title="How do I improve my lead form conversion rate?">
+    Run **Fix my lead form**: how many people start and finish the form, which fields make them quit, which questions you actually use to qualify, and a shorter version. It works best with [Typeform](/integrations/overview) connected. **Audit my booking flow** checks the whole path from the ad to a booked call.
+  </Accordion>
+  <Accordion title="How can a small business get leads on a low budget?">
+    Spend where demand already exists and cut what never books. A narrow Google Search campaign for one service and one area, **Block searches that never book** every week, and a fast follow-up get more from the same budget. For leads without ad spend, the **SEO** shelf in **Services** has **Rank for '[service] near me'** and **Answer what clients ask before hiring**.
+  </Accordion>
+  <Accordion title="Do these tasks use credits?">
+    Yes, like any agent work, including scheduled runs — see [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Check your conversion tracking" icon="crosshairs" href="/how-to/check-conversion-tracking">
+    Make sure every form fill and call is counted once.
+  </Card>
+  <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
+    Cut searches, placements and ads that spend without results.
+  </Card>
+</CardGroup>
