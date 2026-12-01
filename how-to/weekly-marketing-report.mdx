@@ -1,0 +1,142 @@
+---
+title: "How to get an automatic weekly marketing report with Ryze"
+sidebarTitle: "Weekly marketing report"
+description: "Ryze pulls Google Ads, Meta, Google Analytics, Search Console and Shopify every week and sends one recap to your email or Slack — spend, revenue, ROAS, what changed and what to do next."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan · about 5 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect your ad, analytics and store accounts, click **Every week** on the **Friday weekly recap** template and add who should receive it. Every Friday Ryze emails or posts to Slack your spend, revenue, ROAS, CAC and the three things to fix next week.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Ads, analytics, Search Console, your store.
+  </Card>
+  <Card title="2. Schedule" icon="calendar">
+    **Every week** on **Friday weekly recap**.
+  </Card>
+  <Card title="3. Receive" icon="envelope">
+    Email or Slack, every Friday.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | What it adds to the report | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads), [Meta Ads](/integrations/meta-ads) | Spend, conversions, ROAS, CAC | For the ads recap |
+| [Google Analytics](/integrations/google-analytics) | Traffic by channel, funnel and drop-off | Recommended |
+| [Search Console](/integrations/google-search-console) | Clicks, impressions, positions, queries | For the SEO report |
+| [Shopify](/integrations/shopify) | Revenue, orders, average order, refunds | For stores |
+| [Slack](/integrations/slack) | Delivery to a channel instead of email | Optional |
+
+## Which report to choose
+
+| Template | Where on Templates | What it sends |
+|---|---|---|
+| **Friday weekly recap** | **Across channels** | Google Ads + Meta: spend, revenue, blended ROAS, CAC, wins, issues and the 3 things to tackle next week, ranked by revenue impact |
+| **Daily morning brief** | **Across channels** | Weekdays at 7am: yesterday's spend, conversions, CPA and ROAS against the 7-day average, plus anything that moved over 30% |
+| **Weekly SEO report** | **SEO** chip | Clicks, impressions and positions against last week; the queries and pages that grew and fell |
+| **Weekly store report** | **Website** chip | Revenue, orders, average order and refunds against last week; products that moved |
+| **Weekly site and funnel report** | **Website** chip | Traffic by channel, top landing pages and where visitors drop off |
+
+## Steps
+
+<Steps>
+  <Step title="Connect your accounts">
+    Open **Integrations** in the sidebar and connect the sources from the table above. The report only covers what is connected.
+  </Step>
+  <Step title="Turn on the weekly recap">
+    Open **AI Marketer → Templates**. In the **Across channels** row, click **Every week** on **Friday weekly recap**. Ryze sets it up as a scheduled task for Friday at 5pm and tells you when it first runs; the card then shows **Active** and **Manage**.
+
+    Want to see one first? Click the arrow on the button and choose **Run once**.
+
+    <Frame caption="Templates → Across channels: the button on each card is how often it repeats">
+      <img src="/images/how-to/report-tpl-across.png" alt="Templates page with Daily morning brief, Friday weekly recap and Monthly client report" />
+    </Frame>
+  </Step>
+  <Step title="Add the channel reports you need">
+    Pick the **Website** chip and click **Every week** on **Weekly store report** or **Weekly site and funnel report**; for search, the **SEO** chip has **Weekly SEO report**. Each one becomes its own scheduled task.
+
+    <Frame caption="Templates → Website: weekly store and funnel reports">
+      <img src="/images/how-to/report-tpl-seo-store.png" alt="Website templates with Weekly site and funnel report and Weekly store report" />
+    </Frame>
+
+    <RunInRyze label="Or describe your own report" prompt="Every Monday at 9am, send me last week's spend, revenue and ROAS for Google and Meta, the top 5 Search Console queries that grew, and the one thing I should fix this week." />
+  </Step>
+  <Step title="Choose who receives it">
+    Open **AI Marketer → Schedules**, open the task and click **Edit**. Below the day and time, pick **Slack channels** and type **Email recipients** — up to 20 of each. For a private Slack channel, invite @Ryze AI there first. Click **Save**.
+
+    <Frame caption="Schedules → Edit: Slack channels and email recipients">
+      <img src="/images/how-to/report-sched-recip.png" alt="Edit schedule dialog with Friday 5pm, one Slack channel and two email recipients" />
+    </Frame>
+  </Step>
+  <Step title="Get a deck or a live dashboard when you need more">
+    For a meeting, open **AI Marketer → Reports** and click **Generate Report** — the agent builds a deck such as a monthly client report or a marketing audit. For an always-on view, click **Design a dashboard** under the message box on **Home** and pick a dashboard such as **Paid Ads Overview**. See [Reports](/agent/reports).
+
+    <Frame caption="AI Marketer → Reports">
+      <img src="/images/how-to/report-reports.png" alt="Reports list with Generate Report button" />
+    </Frame>
+  </Step>
+</Steps>
+
+<video
+  className="w-full aspect-video rounded-xl"
+  controls
+  preload="none"
+  poster="https://gwvckixiegkllthleuyt.supabase.co/storage/v1/object/public/product-videos/posters/schedules.webp"
+  src="https://gwvckixiegkllthleuyt.supabase.co/storage/v1/object/public/product-videos/schedules-v1.mp4"
+  title="Scheduled tasks in Ryze"
+/>
+
+## What you get
+
+Every Friday each recipient gets an email like this — the key numbers, what to do next week, and **View full report** to open the whole analysis in Ryze:
+
+<Frame caption="The weekly recap email">
+  <img src="/images/how-to/report-recap-email.png" alt="Email Your scheduled task is done with spend, revenue, ROAS, CAC and three priorities" />
+</Frame>
+
+- The same numbers from every platform in one place, instead of five tabs
+- Next week's priorities ranked by revenue impact, not just a table of metrics
+- The same recap in Slack, if you added a channel
+
+## If it didn't work
+
+- **The report didn't arrive.** Open **Schedules** and check the task's run history. Runs are skipped when the plan is paused, the payment failed or credits ran out — see [When a run is skipped](/agent/schedules#when-a-run-is-skipped).
+- **A platform is missing from the report.** It isn't connected in this workspace. Connect it in **Integrations**; the next run picks it up.
+- **I replied to the email and nothing happened.** Replies don't reach the agent. To change the report, click **View full report** and continue in the chat, or open the task in **Schedules** and click **Refine with Agent**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I combine Google Ads and Meta data in one report?">
+    Yes. **Friday weekly recap** and **Daily morning brief** pull both, and blended ROAS is calculated across all connected ad accounts.
+  </Accordion>
+  <Accordion title="Can I send the report to my client or my boss?">
+    Yes — add their email under **Recipients**. **Also add recipients to this workspace** gives them a seat with access to everything in it, so leave it off if they only need the email. Agencies can send it under their own brand with [White label](/white-label/branding).
+  </Accordion>
+  <Accordion title="Does a weekly report cost credits?">
+    Each run is billed like any agent work. See [Credits](/agent/credits). The agent tells you how many runs a recurring task means before it creates one.
+  </Accordion>
+  <Accordion title="How is this different from a Looker Studio dashboard?">
+    A dashboard shows numbers; the recap also says what changed, why and what to do next. If you want a live view as well, click **Design a dashboard** under the message box on **Home**.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
+    Find and cut search terms, ads and hours that spend without selling.
+  </Card>
+  <Card title="Scheduled tasks" icon="calendar" href="/agent/schedules">
+    Everything about schedules, recipients and runs.
+  </Card>
+</CardGroup>
