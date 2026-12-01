@@ -19,8 +19,14 @@ export const RunInRyze = ({ prompt, label = "Prompt" }) => {
 
   return (
     <div className="not-prose my-5 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+      <style>{`
+        .ryze-run-btn, .ryze-run-btn:hover { background: #242424; color: #ffffff !important; border: none; }
+        .ryze-run-dot { background: #242424; }
+        .dark .ryze-run-btn, .dark .ryze-run-btn:hover { background: #f5f5f5; color: #1a1a1a !important; }
+        .dark .ryze-run-dot { background: #f5f5f5; }
+      `}</style>
       <div className="flex items-center gap-2 px-4 pt-3 text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-        <span style={{ width: 6, height: 6, borderRadius: 9999, background: "#22c55e", display: "inline-block" }} />
+        <span className="ryze-run-dot" style={{ width: 6, height: 6, borderRadius: 9999, display: "inline-block" }} />
         {label}
       </div>
       <p className="px-4 pt-2 pb-4 text-[15px] leading-relaxed text-zinc-900 dark:text-zinc-100">{prompt}</p>
@@ -30,8 +36,7 @@ export const RunInRyze = ({ prompt, label = "Prompt" }) => {
           target="_blank"
           rel="noopener"
           onClick={copy}
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold no-underline shadow-sm transition hover:opacity-90"
-          style={{ background: "#16a34a", color: "#ffffff", border: "none" }}
+          className="ryze-run-btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold no-underline shadow-sm transition hover:opacity-90"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" /></svg>
           Run in Ryze
