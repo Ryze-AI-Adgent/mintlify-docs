@@ -1,0 +1,147 @@
+---
+title: "How to stop wasting ad spend on Google and Meta with Ryze"
+sidebarTitle: "Stop wasting ad spend"
+description: "Connect your ad accounts and Ryze finds search terms, placements, hours and ads that spend without selling — then cuts them after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads, Agency or Shopify CRO plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads and Meta Ads and Ryze checks them for waste several times a day without using your credits. Run three waste templates once for a deep clean, then approve only the cuts you agree with — every change can be reverted.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Ads and Meta Ads.
+  </Card>
+  <Card title="2. Deep clean" icon="broom">
+    Three waste templates, once.
+  </Card>
+  <Card title="3. Approve" icon="circle-check">
+    Only the cuts you agree with.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Search terms, placements, hours, devices, locations | Yes, if you run Google |
+| [Meta Ads](/integrations/meta-ads) | Ad sets and ads with spend and no purchases | Yes, if you run Meta |
+| [Google Analytics](/integrations/google-analytics) or [Shopify](/integrations/shopify) | Checks that conversions are really tracked before anything is cut | Recommended |
+
+## What Ryze counts as waste
+
+The background checks look below campaign level — at the pieces that quietly eat budget:
+
+- **Search terms, placements and app slots** with meaningful spend and zero conversions
+- **Hours or days of the week** that only spend
+- **Devices or locations** where cost per result is several times the account average
+- **Broken conversion tracking** and **disapproved ads**, which make every other number wrong
+- **Tired creatives** — click rate collapsing while frequency rises
+
+A finding only reaches you if it's worth acting on: at least $100 a month of measured waste, or 3% of the account's monthly spend, whichever is larger.
+
+## Steps
+
+<Steps>
+  <Step title="Connect your ad accounts">
+    Open **Integrations** in the sidebar, pick **Advertising** and connect **Google Ads** and **Meta Ads**. Connected accounts show **Connected**. If you manage several accounts, pick the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts).
+
+    <Frame caption="Integrations → Advertising with Google Ads and Meta Ads connected">
+      <img src="/images/how-to/waste-integrations.png" alt="Integrations page with Google Ads and Meta Ads connected" />
+    </Frame>
+  </Step>
+  <Step title="Decide what the agent may change on its own">
+    At the bottom of the message box on **Home**, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**: reads run freely, changes need your approval. The button then shows **Writes**. See [Tool approvals](/agent/chat#tool-approvals).
+
+    <Frame caption="The approvals menu in the message box">
+      <img src="/images/how-to/waste-tool-appr.png" alt="Approvals menu with Approve write and delete selected" />
+    </Frame>
+  </Step>
+  <Step title="Run the Google Ads deep clean">
+    Open **AI Marketer → Templates**, pick the **Ads** chip and type `waste` in the search. On **Find Google Ads waste**, click the arrow on the main button and choose **Run once**. It looks for campaigns spending over $500 a week with ROAS under 2, their worst search terms and whether Smart Bidding pays off.
+
+    Then run **Negative keyword sweep** the same way: 20 high-impression search terms from the last 30 days with no sales, the money each one wasted and the match type to block it with.
+
+    <Frame caption="Templates → Ads: the main button repeats a task, Run once is in its menu">
+      <img src="/images/how-to/waste-tpl-ads.png" alt="Templates page, Ads chip, Find Google Ads waste with the Run once menu open" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Which search terms spent money without converting this month? Add the worst ones as negatives." />
+  </Step>
+  <Step title="Run the Meta deep clean">
+    In the same **Ads** chip, run **Catch tired ads before they waste money**: Meta ads people have seen too often, with refresh, pause or keep for each. It changes nothing until you approve.
+
+    For an online store, the **Online store** collection on Templates also has **Find ads that spend and never sell** — every ad set and ad that spent in the last 30 days without purchases, and whether the problem is the audience, the creative or the page.
+  </Step>
+  <Step title="Approve the cuts">
+    Proposals land on **Home → Needs you**. Approve or reject right in the list, or click a row to see the details first.
+
+    <Frame caption="Home → Needs you">
+      <img src="/images/how-to/waste-needs-you-list.png" alt="Needs you list with Google Ads and Meta proposals" />
+    </Frame>
+
+    Each Paid Ads proposal shows the account and campaign, the **Proposed changes** (before and after), the **Evidence** and the **Expected impact**. Click **Approve** — or **Approve with a note** from its menu — or **Reject**.
+
+    <Frame caption="A Paid Ads proposal with evidence and expected impact">
+      <img src="/images/how-to/waste-needs-you.png" alt="Proposal to add negative keywords with before and after, evidence and expected impact" />
+    </Frame>
+  </Step>
+  <Step title="Keep it clean on autopilot">
+    Back in **Templates → Ads**, click the main button on a card to make it repeat: **Every week** on **Negative keyword sweep**, **Every day** on **Catch rejected ads the same day** and **Keep ad spend on budget**. Ryze sets each one up as a [scheduled task](/agent/schedules) and sends the result by email or Slack. The card then shows **Active** and a **Manage** button.
+
+    <Frame caption="A scheduled template shows Active and Manage">
+      <img src="/images/how-to/waste-tpl-manage.png" alt="Negative keyword sweep card marked Active with a Manage button" />
+    </Frame>
+
+    Changes a run wants to make arrive as proposals in **Needs you**, not in the email.
+  </Step>
+</Steps>
+
+## What you get
+
+- A list of waste with the dollar amount next to each item — not "consider optimizing"
+- Approval cards you can accept in one click, with **Revert** on every applied change
+- A weekly or daily check that keeps new waste from piling up
+
+## If it didn't work
+
+- **No cards in Needs you.** Either there is no waste above the threshold yet, or the account has little history. Run the templates by hand — they report whatever they find.
+- **"No conversions" everywhere.** Tracking is probably broken. Fix it first: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **The agent changed something without asking.** The approvals button in the message box is on **Skip**. Switch it to **Approve write & delete**, and use **Revert** on the applied change.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why does Google Ads get clicks but no conversions?">
+    Usually one of three things: search terms that don't match buyer intent, a landing page that doesn't convert, or conversion tracking that doesn't fire. **Negative keyword sweep** covers the first, **Fix what happens after the click** in Templates covers the page, and the background checks flag broken tracking as money burning.
+  </Accordion>
+  <Accordion title="Will Ryze pause my campaigns on its own?">
+    Not from **Needs you** — those are proposals until you click **Approve**. In chat, it depends on the approvals button in the message box: **Skip** lets the agent act on its own, **Writes** asks before every change. In [Managed Campaigns](/paid-ads/managed-campaigns) the agent works only on its own "[Managed by Ryze]" campaign and never edits yours.
+  </Accordion>
+  <Accordion title="How do I fix a disapproved Google ad?">
+    Add **Catch rejected ads the same day** from Templates. Every day it checks ads, sitelinks and other assets, and tells you what was rejected, why and the exact fix.
+  </Accordion>
+  <Accordion title="Do the background checks cost credits?">
+    No. The checks that fill **Needs you** don't use your credits. Templates you run and scheduled tasks are billed like any agent work — see [Credits](/agent/credits).
+  </Accordion>
+  <Accordion title="Can I do this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and ask the same prompts there; approvals still land in **Needs you**.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Get a weekly marketing report" icon="chart-line" href="/how-to/weekly-marketing-report">
+    Spend, revenue and ROAS in your inbox every Friday.
+  </Card>
+  <Card title="Inbox and approvals" icon="circle-check" href="/agent/approvals">
+    How proposals, approvals and Revert work.
+  </Card>
+</CardGroup>

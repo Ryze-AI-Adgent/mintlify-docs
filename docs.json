@@ -280,6 +280,37 @@
         ]
       },
       {
+        "tab": "How-To",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "how-to/overview"
+            ]
+          },
+          {
+            "group": "Paid ads",
+            "pages": [
+              "how-to/stop-wasting-ad-spend",
+              "how-to/find-ads-that-bring-sales"
+            ]
+          },
+          {
+            "group": "Reporting and tracking",
+            "pages": [
+              "how-to/weekly-marketing-report",
+              "how-to/check-conversion-tracking"
+            ]
+          },
+          {
+            "group": "SEO and AI search",
+            "pages": [
+              "how-to/grow-organic-traffic"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Guides",
         "groups": [
           {
