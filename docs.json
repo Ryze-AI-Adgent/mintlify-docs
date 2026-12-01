@@ -280,47 +280,6 @@
         ]
       },
       {
-        "tab": "How-To",
-        "groups": [
-          {
-            "group": "Start here",
-            "pages": [
-              "how-to/overview"
-            ]
-          },
-          {
-            "group": "Paid ads",
-            "pages": [
-              "how-to/stop-wasting-ad-spend",
-              "how-to/find-ads-that-bring-sales",
-              "how-to/create-and-refresh-ad-creatives",
-              "how-to/scale-ad-budget-without-raising-cpa"
-            ]
-          },
-          {
-            "group": "Reporting and tracking",
-            "pages": [
-              "how-to/weekly-marketing-report",
-              "how-to/check-conversion-tracking"
-            ]
-          },
-          {
-            "group": "SEO and AI search",
-            "pages": [
-              "how-to/grow-organic-traffic",
-              "how-to/fix-technical-seo-errors"
-            ]
-          },
-          {
-            "group": "Store growth and leads",
-            "pages": [
-              "how-to/increase-shopify-sales",
-              "how-to/get-more-leads"
-            ]
-          }
-        ]
-      },
-      {
         "tab": "Guides",
         "groups": [
           {
@@ -360,6 +319,47 @@
               "guides/schedules",
               "guides/reports",
               "guides/connect-claude"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "How-To",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "how-to/overview"
+            ]
+          },
+          {
+            "group": "Paid ads",
+            "pages": [
+              "how-to/stop-wasting-ad-spend",
+              "how-to/find-ads-that-bring-sales",
+              "how-to/create-and-refresh-ad-creatives",
+              "how-to/scale-ad-budget-without-raising-cpa"
+            ]
+          },
+          {
+            "group": "Reporting and tracking",
+            "pages": [
+              "how-to/weekly-marketing-report",
+              "how-to/check-conversion-tracking"
+            ]
+          },
+          {
+            "group": "SEO and AI search",
+            "pages": [
+              "how-to/grow-organic-traffic",
+              "how-to/fix-technical-seo-errors"
+            ]
+          },
+          {
+            "group": "Store growth and leads",
+            "pages": [
+              "how-to/increase-shopify-sales",
+              "how-to/get-more-leads"
             ]
           }
         ]
