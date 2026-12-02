@@ -337,8 +337,11 @@
             "pages": [
               "how-to/stop-wasting-ad-spend",
               "how-to/find-ads-that-bring-sales",
+              "how-to/launch-google-search-campaign",
               "how-to/create-and-refresh-ad-creatives",
-              "how-to/scale-ad-budget-without-raising-cpa"
+              "how-to/scale-ad-budget-without-raising-cpa",
+              "how-to/lower-customer-acquisition-cost",
+              "how-to/improve-roas"
             ]
           },
           {
@@ -352,7 +355,9 @@
             "group": "SEO and AI search",
             "pages": [
               "how-to/grow-organic-traffic",
-              "how-to/fix-technical-seo-errors"
+              "how-to/fix-technical-seo-errors",
+              "how-to/seo-articles-on-autopilot",
+              "how-to/get-recommended-by-chatgpt-ai-overviews"
             ]
           },
           {
