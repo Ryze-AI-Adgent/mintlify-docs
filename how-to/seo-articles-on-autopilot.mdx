@@ -1,0 +1,148 @@
+---
+title: "How to publish SEO articles to your site on autopilot with Ryze"
+sidebarTitle: "SEO articles on autopilot"
+description: "Connect your blog, tell Ryze how to write, review the first drafts yourself — then switch publishing to Automatic and new articles go live on your site every day."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · SEO Starter or Traffic Printer plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect your blog (Shopify, WordPress, Webflow, Wix and others — or a free Ryze-hosted blog if you have no CMS). In **Preferences**, set the language, length, writing instructions and image style. Start with **Manual** publishing and approve the first drafts from **Needs you** in **Content Plan**. Once you like what you see, switch to **Automatic**: Ryze writes and publishes about three articles a day, up to 90 per cycle.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Your CMS or Ryze Hosting.
+  </Card>
+  <Card title="2. Tune" icon="sliders">
+    Language, length, voice, images.
+  </Card>
+  <Card title="3. Autopilot" icon="rocket">
+    Review a few drafts, then **Automatic**.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Shopify](/integrations/shopify), [WordPress](/integrations/wordpress), [Webflow](/integrations/webflow), [Wix](/integrations/wix) — or [Ryze Hosting](/integrations/ryze-hosting) | Where articles are published | Yes, one of them |
+| [Google Search Console](/integrations/google-search-console) | Impressions, clicks and growth for each published article | Recommended |
+
+Other platforms work too — [Framer](/integrations/framer), [Ghost](/integrations/ghost), [HubSpot](/integrations/hubspot), [Squarespace](/integrations/squarespace), [Contentful](/integrations/contentful), [Sanity](/integrations/sanity), [BigCommerce](/integrations/bigcommerce), or any site through a [Custom webhook](/integrations/custom-webhook).
+
+## Steps
+
+<Steps>
+  <Step title="Choose where articles go">
+    Open **Integrations** and connect your blog platform. No CMS? Connect **Ryze Hosting** and pick a free `your-brand.byryze.com` subdomain — the blog is live in about a minute, and you can move it to your own domain later.
+
+    If you have more than one platform connected, open **SEO → Preferences → Publishing** and pick it in **Publish to**. Set **Override blog URL** only if readers see your articles at a different address than the CMS.
+  </Step>
+  <Step title="Tell Ryze how to write">
+    Open **SEO → Preferences** (or the gear icon on **Content Plan**) and stay on the **Content** tab:
+
+    - **Article language** and **Target market** — who you write for.
+    - **Article length** — **Dynamic** adapts to what ranks for each keyword; or fix a range from **1,200 – 1,600 words** to **2,400 – 2,800 words**.
+    - **Article examples** — add a few articles you like; new ones follow their structure and tone.
+    - **Custom writing instructions** — brand voice, words to avoid, what to always mention. Click **Save** after editing.
+    - **AI images** — a cover and in-article images for every article. Pick an **Image style** or click **Add your image** so generated images follow your look.
+
+    <Frame caption="SEO → Preferences → Content: language, length, voice and images">
+      <img src="/images/how-to/autoarticles-prefs-content.png" alt="Preferences Content tab with Article language, Target market, Article length Dynamic, two article examples, writing instructions and image styles" />
+    </Frame>
+  </Step>
+  <Step title="Start with Manual publishing">
+    Switch to the **Publishing** tab and set **Publishing mode** to **Manual** — Ryze keeps writing, but nothing goes live until you click **Publish now**. It's the safe way to check the first articles.
+
+    <Frame caption="SEO → Preferences → Publishing: Manual mode and the destination">
+      <img src="/images/how-to/autoarticles-prefs-publishing.png" alt="Publishing tab with Publishing mode Manual, Publish to Shopify and Override blog URL" />
+    </Frame>
+  </Step>
+  <Step title="Approve drafts from Needs you">
+    Open **SEO → Content Plan**. Ready drafts wait in **Needs you** at the top and under the **Needs you** tab. Click **Publish now** to send one to your blog, or open it first. **Generate now** on a **Planned** article writes it early.
+
+    <Frame caption="Content Plan: drafts waiting for you, with Auto-publish off">
+      <img src="/images/how-to/autoarticles-needs-you.png" alt="Content Plan with two articles in Needs you, each with Publish now, and the week's published, writing and planned articles" />
+    </Frame>
+  </Step>
+  <Step title="Check and polish an article">
+    Click an article to open it. Under the title you see where it publishes, the date, its **Type** (for example a Best-N listicle or a comparison) and the **Keyword** it targets.
+
+    **Article score** rates it out of 100 — click **Show checks** to see what passed: structure, FAQ, meta tags, internal and external links, statistics, structured data, related keywords and image alt text. Edit the text in **Content**, change the cover in **Cover**, and the title, slug and meta description in **Search engine listing**. Or click **Improve This Article** and tell the agent what to change.
+
+    <Frame caption="The article page: score, checks, cover and the editor">
+      <img src="/images/how-to/autoarticles-article-score.png" alt="Article page with Planned for Dec 1, type Best-N listicle, Article score 95 out of 100 with 8 of 9 checks passed, cover image and editor" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Look at the drafts in my Content Plan that are waiting for me. For each one, tell me what to fix before publishing — facts, tone, missing product links — and fix the ones you're sure about." />
+  </Step>
+  <Step title="Switch to autopilot">
+    When the drafts read well, set **Publishing mode** to **Automatic**, or turn on **Auto-publish** next to the destination in **Content Plan**. From then on articles go live on their dates without waiting for you.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+| Mode | What happens to a finished draft |
+|---|---|
+| **Manual** | Waits in **Needs you** until you click **Publish now** |
+| **Automatic** | Publishes on its date — you can still open, edit or move it before then |
+
+You can switch back at any time. To stop one article, move its date or delete it. A published article can be edited and pushed again with **Publish edits**, taken down with **Unpublish**, or moved to another platform with **Republish**.
+
+Need a single article for a keyword you choose? On **AI Marketer → Templates**, the **SEO** chip has **Create SEO article** — an outline from the live search results, internal links, meta title and description.
+
+<RunInRyze label="Or ask in your own words" prompt="Write an SEO article for the keyword 'best running shoes for flat feet', link it to my matching product pages and add it to my Content Plan." />
+
+## What you get
+
+- A steady stream of articles on your own blog, with covers and in-article images in your style
+- Each article built for one keyword and one search intent — listicles, comparisons, alternatives, question pages and guides
+- FAQ blocks with structured data, TL;DR summaries and statistics that search engines and AI assistants can quote
+- Impressions, clicks and 30-day change next to every published article in **Content Plan** (with Search Console connected)
+
+## If it didn't work
+
+- **Articles are written but don't appear on the site.** **Content Plan** shows *"Articles are being written, but they have nowhere to go yet"* — no blog is connected. Click **Connect blog**.
+- **Drafts pile up and nothing publishes.** Publishing is set to **Manual**. Publish them from **Needs you**, or switch to **Automatic**.
+- **An article shows Failed or Published with issues.** Click **Review** on it to see what went wrong. If the blog connection dropped, reconnect it in **Integrations** and publish again.
+- **Articles go to the wrong blog.** Open the destination menu in **Content Plan** and choose **Change destination**, or pick the platform in **Publish to**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I optimize content for AI search engines?">
+    Every Ryze article is written to be quoted: a short TL;DR at the top, clear structure, real statistics and an FAQ block that is published with FAQ structured data. The FAQ and structured-data checks in **Article score** show whether an article has them. To see where AI assistants already mention you, use [AI Visibility](/seo/ai-visibility).
+  </Accordion>
+  <Accordion title="How does Ryze build topical authority?">
+    It plans articles around the keywords your store can win and adds internal links between related articles, so each topic gets covered from several angles. See [Keywords & Prompts](/seo/keywords) for what it targets and [Grow organic traffic](/how-to/grow-organic-traffic) for the full SEO workflow.
+  </Accordion>
+  <Accordion title="What should an ecommerce blog write about?">
+    The questions buyers ask before they buy: "best X for Y", "X vs Y", alternatives and how-to guides. Ryze picks these article types per keyword — you'll see the **Type** on each article — and links them to your products.
+  </Accordion>
+  <Accordion title="How many articles does Ryze publish?">
+    Up to 90 per cycle — about three a day. You can move any article's date or delete it to change the pace.
+  </Accordion>
+  <Accordion title="Can I edit an article after it's published?">
+    Yes. Open it, change the text, cover or listing, and click **Publish edits** — the change goes to your blog.
+  </Accordion>
+  <Accordion title="I don't have a website builder. Can I still publish?">
+    Yes. [Ryze Hosting](/integrations/ryze-hosting) gives you a blog on a free `byryze.com` subdomain, or on your own domain with one DNS record.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Grow organic traffic" icon="chart-line" href="/how-to/grow-organic-traffic">
+    Keywords, technical fixes and weekly reports around your articles.
+  </Card>
+  <Card title="Fix technical SEO errors" icon="wrench" href="/how-to/fix-technical-seo-errors">
+    Make sure the pages you publish can be crawled and indexed.
+  </Card>
+</CardGroup>
