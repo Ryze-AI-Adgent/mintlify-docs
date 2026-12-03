@@ -21,7 +21,7 @@
 
 ## Workflow preview
 
-<!-- RYZE_VIDEO_ATTACHMENT -->
+https://github.com/user-attachments/assets/31457c8f-f967-44d7-a8fc-8e7ee9619556
 
 <p align="center"><img src="assets/features/skill-and-ryze.gif" width="1280" height="640" alt="Ryze AI Product Documentation workflow comparison"></p>
 
