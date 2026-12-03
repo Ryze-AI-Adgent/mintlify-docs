@@ -1,0 +1,142 @@
+---
+title: "How to set up ad spend and tracking alerts with Ryze"
+sidebarTitle: "Ad spend and tracking alerts"
+description: "Daily budget pacing checks for Google Ads and Meta, same-day alerts for rejected ads and a weekly tracking check — delivered by email or Slack, with the exact fix in each alert."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads, Agency or Shopify CRO plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect your ad accounts, then turn three templates into repeating checks: **Keep ad spend on budget** and **Catch rejected ads the same day** every day, **Check that tracking works** every week. Each run lands in your inbox or Slack with how far off you are, what caused it and the exact correction.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Ads, Meta and any other ad accounts.
+  </Card>
+  <Card title="2. Schedule" icon="calendar">
+    **Every day** on the pacing and rejected-ads checks.
+  </Card>
+  <Card title="3. Receive" icon="bell">
+    Email or Slack, with the fix in each alert.
+  </Card>
+</CardGroup>
+
+Budgets rarely blow up in one day. A raised daily budget, a broad keyword or a rejected ad drifts for a week before anyone opens the account — a daily check catches it while it's still a small correction.
+
+## What you need
+
+| Connect | What the alerts check | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Spend against your monthly budget, rejected ads and assets, conversion actions | Yes, if you run Google |
+| [Meta Ads](/integrations/meta-ads) | Spend against your monthly budget, pixel events | Yes, if you run Meta |
+| [Other ad platforms](/integrations/ad-platforms) | Spend in Microsoft, LinkedIn, TikTok and other connected accounts | Optional |
+| [Google Analytics](/integrations/google-analytics) | Conversions as your site sees them, for the tracking check | Recommended |
+| [Slack](/integrations/slack) | Alerts in a channel instead of only email | Optional |
+
+## Steps
+
+<Steps>
+  <Step title="Connect your ad accounts">
+    Open **Integrations** in the sidebar and connect every ad account you want watched. The pacing check covers each connected ad account. If you manage several accounts on one platform, set the default for this workspace — see [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Turn on the daily budget pacing check">
+    Open **AI Marketer → Templates**, pick the **Ads** chip and type `daily` in the search. Two cards are left: **Catch rejected ads the same day** and **Keep ad spend on budget**.
+
+    On **Keep ad spend on budget**, click the main button — **Every day**. The AI Marketer panel opens, Ryze sets it up as a [scheduled task](/agent/schedules) and tells you when it first runs (**Run once** in the button's menu runs it just now). The first time, it asks for each account's monthly budget. Every day after that it checks month-to-date spend against that budget and, when an account runs ahead or behind, says by how much, which campaign causes it and the exact correction.
+
+    <Frame caption="Templates → Ads, search “daily”: the main button repeats the check, Run once is in its menu">
+      <img src="/images/how-to/alerts-tpl-daily.png" alt="Templates page, Ads chip, Catch rejected ads the same day and Keep ad spend on budget with the button menu open" />
+    </Frame>
+  </Step>
+  <Step title="Add the rejected-ads alert">
+    On **Catch rejected ads the same day**, click **Every day**. Each day it checks your Google Ads for disapproved or limited ads, sitelinks and other assets. If something is down you get what, why and the exact fix; if nothing is, one line saying so.
+
+    Both cards now show **Active** and a **Manage** button. **Manage** has **Run now**, **Change schedule**, **Pause** and **Open in Schedules**.
+
+    <Frame caption="Both daily checks scheduled: Active and Manage on each card">
+      <img src="/images/how-to/alerts-tpl-active.png" alt="Catch rejected ads the same day and Keep ad spend on budget cards marked Active with Manage buttons" />
+    </Frame>
+  </Step>
+  <Step title="Add a weekly tracking check">
+    Clear the search and click **Every week** on **Check that tracking works**: every week it compares the conversions in your ad platforms and analytics with real orders or leads, and flags what's missing, firing twice or counting the wrong thing. For Google Ads alone, the **Website** chip has **Conversion tracking check**. The full walkthrough is in [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+  </Step>
+  <Step title="Choose when and where alerts arrive">
+    Open **AI Marketer → Schedules**, open **Keep ad spend on budget** and click **Edit**. Set the time — before your working day starts is usually best — then pick **Slack channels** and add **Email recipients**, up to 20 of each. For a private Slack channel, invite @Ryze AI there first. Click **Save**.
+
+    Budgets changed? Edit the **Task** text in the same window — for example, add "Google Ads $9,000 and Meta $6,000 a month" — or click **Refine with Agent** on the task page and say it in your own words.
+
+    <Frame caption="Schedules → Edit: every day at 8am, one Slack channel and two email recipients">
+      <img src="/images/how-to/alerts-sched-edit.png" alt="Edit scheduled task dialog for Keep ad spend on budget, every day at 08:00 with Slack and email recipients" />
+    </Frame>
+  </Step>
+  <Step title="Add a morning brief or your own alert (optional)">
+    For one message that covers everything, click **Every day** on **Daily morning brief** in the **Across channels** row (**All** chip). It compares yesterday's spend, conversions, CPA and ROAS across Google and Meta with the 7-day average, and flags campaigns whose spend or CPA moved more than 30%, campaigns spending with no conversions, winners capped by their budget, and disapproved ads.
+
+    When nothing is waiting for you on **Home**, the row of shortcuts under the message box includes **Automate routine** (the lightning icon) with more ready-made alerts — **Spend pacing alert**, **Daily anomaly alert**, **Budget pacing guard** and **Conversion tracking heartbeat**. Click one to put its prompt in the message box, change the numbers and send.
+
+    <RunInRyze label="Or describe your own alert" prompt="Every day at 8am, check month-to-date spend for each of my ad accounts against the monthly budget. Flag any account projected to land more than 10% over or under, the campaign driving it, and the exact budget change that brings the month back on plan. Also flag any campaign whose CPA rose more than 30% against its 14-day average." />
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+The alerts read your accounts and report; changing a budget is a separate step. When you ask the agent to apply a fix — from the run's chat or a new one — what happens depends on the approvals button in the message box: **Skip** lets the agent act on its own, **Approve write & delete** asks before every change. For budgets, **Approve write & delete** is the safer choice — see [Tool approvals](/agent/chat#tool-approvals).
+
+On a Paid Ads, Agency or Shopify CRO plan, Ryze's background checks also watch for broken conversion tracking and disapproved ads without using your credits, and send fixes to **Home → Needs you** as proposals. Nothing changes until you click **Approve**, and every applied change has **Revert** — see [Inbox and approvals](/agent/approvals).
+
+To stop an alert for a while, use **Manage → Pause** on its card or the switch on the task page in **Schedules**.
+
+## What you get
+
+Each run sends **Your scheduled task is done** with the result and a **View full report →** button that opens the full chat. A pacing alert shows spend against budget, where the month lands at today's pace, the campaign behind the drift and the correction.
+
+<Frame caption="A pacing alert: Google Ads running ahead, with the cause and the fix">
+  <img src="/images/how-to/alerts-email.png" alt="Email Your scheduled task is done: Keep ad spend on budget, Google Ads running 22% ahead with cause and fix, Meta on plan" />
+</Frame>
+
+- A daily pacing check for every connected ad account, with the dollar gap and the exact budget change
+- Rejected ads and assets caught the day they go down, with the policy reason and the fix
+- A weekly check that conversions are still counted right
+
+## If it didn't work
+
+- **No alert arrived.** Open the task in **AI Marketer → Schedules** and look at **Recent runs**. If a run was skipped for credits, you get **Your scheduled task was skipped** — top up and the next runs go ahead. See [When a run is skipped](/agent/schedules#when-a-run-is-skipped).
+- **The numbers are off.** The budget in the task is out of date, or it's looking at the wrong account. Fix the budgets in **Edit → Task**, and set the default account in [Multiple accounts](/integrations/multiple-accounts).
+- **Nothing in Slack.** The channel isn't selected in **Edit**, or it's private and @Ryze AI hasn't been invited.
+- **"No conversions" in every alert.** Tracking is probably broken — fix it first: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I monitor Google Ads budget pacing every day?">
+    Click **Every day** on **Keep ad spend on budget** in **Templates → Ads** and give Ryze your monthly budget once. Each morning it compares month-to-date spend with the budget, projects where the month lands and names the campaign to adjust.
+  </Accordion>
+  <Accordion title="Will Ryze change my budgets on its own?">
+    The alert templates only report. Changes happen when you ask the agent to apply a fix, and the approvals button in the message box decides whether it asks first. Proposals from the background checks wait in **Needs you** until you approve them.
+  </Accordion>
+  <Accordion title="Can I get an alert only when something is wrong?">
+    Every run sends its result, so you also hear when all is well. The checks keep quiet days short — the rejected-ads check, for example, says so in one line when nothing is down. If daily is too often, switch the task to **Every week** in **Manage → Change schedule**.
+  </Accordion>
+  <Accordion title="Does it work for Meta, Microsoft or TikTok ads?">
+    **Keep ad spend on budget** checks each connected ad account, so Meta and any other connected platform are covered alongside Google. **Catch rejected ads the same day** is for Google Ads. See [Other ad platforms](/integrations/ad-platforms).
+  </Accordion>
+  <Accordion title="Do alerts use credits?">
+    Yes. Scheduled runs are billed like any agent work; the background checks that fill **Needs you** are not. See [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
+    Cut search terms, placements and ads that spend without selling.
+  </Card>
+  <Card title="Get a weekly marketing report" icon="chart-line" href="/how-to/weekly-marketing-report">
+    Spend, revenue and ROAS in your inbox every Friday.
+  </Card>
+</CardGroup>

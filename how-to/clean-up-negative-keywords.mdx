@@ -1,0 +1,136 @@
+---
+title: "How to clean up search terms and negative keywords with Ryze"
+sidebarTitle: "Clean up negative keywords"
+description: "Ryze reads your Google Ads search terms, finds the ones that spend without converting and adds them as negative keywords — at campaign level or in a shared list — only after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads, run **Negative keyword sweep** from Templates and tell the agent which terms to block and where. It adds the negatives with the right match type, at campaign level or in a shared list, after you approve — then repeats the sweep every week.
+
+<CardGroup cols={3}>
+  <Card title="1. Sweep" icon="magnifying-glass">
+    Search terms that spend and never convert.
+  </Card>
+  <Card title="2. Decide" icon="list-check">
+    Match type, campaign or shared list.
+  </Card>
+  <Card title="3. Repeat" icon="repeat">
+    **Every week**, with your approval.
+  </Card>
+</CardGroup>
+
+Broad and phrase keywords keep matching new searches, so a negative list is never finished. A weekly sweep catches new waste while it is still small.
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Search terms report, existing negatives, writing new negatives and shared lists | Yes |
+| [Microsoft Ads](/integrations/ad-platforms) | The same clean-up for Microsoft Advertising search terms | If you run Microsoft Ads |
+| [Google Analytics](/integrations/google-analytics) or [Shopify](/integrations/shopify) | Confirms that "no conversions" really means no sales, not broken tracking | Recommended |
+
+## Steps
+
+<Steps>
+  <Step title="Set approvals to Writes">
+    On **Home**, click the approvals button at the bottom of the message box — it shows **Skip** by default — and choose **Approve write & delete**. The agent then reads your account freely but asks before adding or removing a single keyword. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Run the Negative keyword sweep">
+    Open **AI Marketer → Templates**, pick the **Ads** chip and type `negative` in the search. On **Negative keyword sweep**, click the arrow on the **Every week** button and choose **Run once**.
+
+    <Frame caption="Templates → Ads, search “negative”: Run once is in the button's menu">
+      <img src="/images/how-to/negkw-tpl-neg.png" alt="Templates page with the Ads chip, Negative keyword sweep card and the Run once menu open" />
+    </Frame>
+
+    The agent pulls the search terms report for the last 30 days across all campaigns and returns up to 20 queries with many impressions and few or no conversions. For each one you get the money it wasted and the match type to block it with, phrase or exact. Terms you already block are left out, and words that waste money in several campaigns are flagged for a shared list.
+
+    <Frame caption="The sweep in the AI Marketer panel: wasted spend per term and how to block it">
+      <img src="/images/how-to/negkw-panel-sweep.png" alt="Agent answer with a table of search terms, spend, conversions and suggested negative keywords" />
+    </Frame>
+  </Step>
+  <Step title="Decide what to block and where">
+    Read the list before you answer. Keep anything that is your brand, a product you sell or a search you plan to advertise for. Then tell the agent what to add in plain words — for example, which terms go to one campaign and which go to a shared list for all Search campaigns.
+
+    <RunInRyze label="Or ask in your own words" prompt="Show me the Google Ads search terms from the last 30 days that spent money without a conversion. Group them by theme, suggest phrase or exact match for each negative, and tell me which ones belong in a shared list for all Search campaigns. Add nothing until I approve." />
+
+    Ryze can add negatives to an ad group, to a campaign, or to a shared negative keyword list that it creates and applies to the campaigns you name.
+  </Step>
+  <Step title="Approve the change">
+    Before it writes to Google Ads, the agent stops and shows a bar such as **Agent wants to run 2 tools** above the message box. Click **Review** to see exactly what will be added, then **Approve all** or **Deny all**.
+
+    <Frame caption="With Writes on, nothing is added until you approve">
+      <img src="/images/how-to/negkw-approve.png" alt="Agent panel with the tool approval bar: Review, Deny all, Approve all" />
+    </Frame>
+
+    To undo a negative later, ask the agent to remove it. It lists the negatives first and removes only the ones you confirm.
+  </Step>
+  <Step title="Make the sweep weekly">
+    Back on **Templates**, click **Every week** on **Negative keyword sweep**. Ryze sets it up as a [scheduled task](/agent/schedules) and sends you the result by email or Slack; the card then shows **Active** and **Manage**. Local and service businesses also have **Block searches that never book** in the **Local business** and **Services** collections on Templates — the same sweep aimed at jobs, DIY, free and other searches that never turn into a call or a booking.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **In chat**, the approvals button decides: **Writes** asks before every change, **Skip** lets the agent add negatives on its own. For negatives, keep it on **Writes**.
+- **From the background checks**, proposals land on **Home → Needs you** without using your credits. A card such as "Add 6 negative keywords to Search – Travel mugs" shows the campaign, the list **Before** and **After**, the evidence and the expected saving. Click **Approve** or **Reject**; an applied change has **Revert**. See [Inbox and approvals](/agent/approvals).
+
+<Frame caption="A negative keyword proposal in Needs you">
+  <img src="/images/how-to/negkw-needs-you.png" alt="Proposal to add 6 negative keywords with before and after lists and evidence" />
+</Frame>
+
+- **Scheduled sweeps** send you the list. Changes a run wants to make arrive as proposals in **Needs you**, not in the email.
+
+## What you get
+
+- Every wasteful search term with the dollar amount it cost, not just a report to read through
+- Negatives at the right level and match type, so one list doesn't block searches that sell
+- Shared lists for words like "free" or "jobs" that should never trigger any Search campaign
+- A weekly sweep that keeps the list current as new searches appear
+
+## If it didn't work
+
+- **The sweep found nothing.** The account may have little traffic in the last 30 days, or the terms are already blocked. Ask for 90 days instead.
+- **Everything shows zero conversions.** Tracking is probably broken, and blocking terms now would cut searches that do sell. Fix it first: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **Sales dropped after adding negatives.** A broad or phrase negative may contain a word your buyers use. Ask the agent which negatives match your keywords or recent converting searches, and remove those.
+- **The agent added negatives without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I add negative keywords in Google Ads with Ryze?">
+    Run **Negative keyword sweep** from **Templates → Ads**, or describe the terms in chat. Say which campaign or ad group they belong to and the match type you want; the agent adds them after you approve.
+  </Accordion>
+  <Accordion title="How do I create and apply a shared negative keyword list?">
+    Ask the agent to put the terms in a shared list and name the campaigns it should cover — for example "all Search campaigns". It creates the list, adds the negatives and applies the list in one approved change. Later sweeps flag new words that belong there.
+  </Accordion>
+  <Accordion title="Can Ryze add negative keywords automatically?">
+    Yes, as a weekly routine: click **Every week** on **Negative keyword sweep**. Each run finds new wasteful terms and sends you the list; the negatives themselves are added after your approval, so a useful search is never blocked without you seeing it.
+  </Accordion>
+  <Accordion title="What about Performance Max and brand searches?">
+    Run **See where Performance Max spends** from **Templates → Ads** to see how much goes to Search, Shopping, YouTube, Display and Discover and what each brings back. The background checks also look for Performance Max taking your brand searches without a brand exclusion and file what they find in **Needs you**.
+  </Accordion>
+  <Accordion title="Do negative keywords lower cost per lead with Smart Bidding?">
+    They help: Smart Bidding still pays for every search your keywords match, and negatives remove the ones that never convert. Run the sweep against your lead or call conversions so the agent judges terms by leads, not clicks.
+  </Accordion>
+  <Accordion title="Can I turn converting search terms into keywords too?">
+    Yes. **Find searches worth their own ads** in **Templates → Ads** finds search terms that convert but aren't keywords yet, groups them and suggests the ad group and ad for each. It adds nothing until you approve.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
+    Cut placements, hours, ads and campaigns that spend without selling.
+  </Card>
+  <Card title="Launch a Google Search campaign" icon="magnifying-glass" href="/how-to/launch-google-search-campaign">
+    Start a new campaign with a starter negative list built in.
+  </Card>
+</CardGroup>

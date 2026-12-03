@@ -1,0 +1,154 @@
+---
+title: "How to write and rewrite ad copy with Ryze"
+sidebarTitle: "Write and rewrite ad copy"
+description: "Ryze reads your live Google and Meta ads, scores them against their results, rewrites the weakest and writes new search ads from your landing page — then adds them next to the old ones after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads, Agency or Shopify CRO plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads and Meta Ads, run **Rewrite my weakest ads** to get every live ad scored with new text for the weakest, and use **Write Google search ads** for fresh headlines from a landing page. You approve before anything goes live, and the new versions run next to the old ones so you can compare.
+
+<CardGroup cols={3}>
+  <Card title="1. Score" icon="list-check">
+    Every live ad against its results.
+  </Card>
+  <Card title="2. Rewrite" icon="pen-to-square">
+    New text for the weakest, side by side.
+  </Card>
+  <Card title="3. Test" icon="scale-balanced">
+    New next to old, after you approve.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Live search ads, their results and Google's rating for each headline and description | Yes, if you run Google |
+| [Meta Ads](/integrations/meta-ads) | Live ads with their primary text, headline and results | Yes, if you run Meta |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Real prices, reviews and shipping terms to use as proof in the copy | Recommended |
+
+Good ad copy is specific: it names the product, gives one concrete benefit, shows proof and states the offer. Ryze writes from your own pages and numbers, so it can be specific instead of generic.
+
+## Steps
+
+<Steps>
+  <Step title="Connect your ad accounts">
+    Open **Integrations** in the sidebar and connect **Google Ads** and **Meta Ads**. If you manage several accounts, pick the default one for this workspace — see [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Find the ad copy templates">
+    Open **AI Marketer → Templates**, pick the **Ads** chip and type `write` in the search. Two templates show up:
+
+    - **Write Google search ads** — fifteen headlines and four descriptions written from your landing page.
+    - **Rewrite my weakest ads** — every live ad read and scored, with new text for the weakest.
+
+    Both have a **Run** button. Click it and choose **Run once**; the **Repeat** items below make the task run every day, week or month.
+
+    <Frame caption="Templates → Ads, search “write”: Run opens Run once and Repeat">
+      <img src="/images/how-to/adcopy-tpl.png" alt="Templates page with Write Google search ads and Rewrite my weakest ads, the Run menu open" />
+    </Frame>
+  </Step>
+  <Step title="Rewrite the weakest live ads">
+    On **Rewrite my weakest ads**, choose **Run once**. The agent reads every live ad in your connected Google and Meta accounts, scores each on clarity, offer and proof against its results, and rewrites the five weakest. You get old and new text side by side. It changes nothing until you approve.
+
+    <Frame caption="Rewrite my weakest ads: scores, then old and new text side by side">
+      <img src="/images/how-to/adcopy-audit.png" alt="Agent panel with five weak ads scored on clarity, offer and proof, and old versus new text for two of them" />
+    </Frame>
+
+    Not happy with a version? Reply in the same chat — "shorter", "lead with free shipping", "no exclamation marks" — and the agent rewrites just that ad.
+  </Step>
+  <Step title="Check how Google rates your headlines">
+    Google rates each headline and description in a responsive search ad as **Best**, **Good** or **Low**, and gives every ad an ad strength. Ask Ryze to pull both and replace what Google rates **Low**.
+
+    <Frame caption="Google's rating for each asset, with replacements for the Low ones">
+      <img src="/images/how-to/adcopy-assets.png" alt="Agent panel listing headlines and descriptions with Low, Good and Best ratings and suggested replacements" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Which headlines and descriptions in my Google search ads does Google rate Low, and what is the ad strength of each ad? Suggest replacements for the Low ones." />
+  </Step>
+  <Step title="Write a new search ad from a landing page">
+    On **Write Google search ads**, choose **Run once**. The agent asks which page the ad should send people to — paste the link. It reads the page and writes 15 headlines and 4 descriptions grouped by angle (product, benefit, proof, offer), with the character count next to each and which ones to pin.
+
+    <Frame caption="Write Google search ads: headlines grouped by angle, with pins and character counts">
+      <img src="/images/how-to/adcopy-rsa.png" alt="Agent panel with 15 headlines for a travel mug grouped into product, benefit, proof and offer, plus descriptions" />
+    </Frame>
+
+    For Meta ads with images, use [How to create and refresh ad creatives with Ryze](/how-to/create-and-refresh-ad-creatives) — it writes the headline and primary text together with the creative.
+  </Step>
+  <Step title="Put the new versions live next to the old ones">
+    Before anything goes live, set the approvals button in the message box to **Approve write & delete** — it then shows **Writes**. See [Tool approvals](/agent/chat#tool-approvals). Then tell the agent where the new copy goes: a new responsive search ad in the same Google ad group, a new ad in the same Meta ad set. The chat stops with **Review**, **Deny all** and **Approve all** before anything changes in your account.
+
+    <Frame caption="With Writes on, the agent waits for your approval">
+      <img src="/images/how-to/adcopy-approve.png" alt="Agent panel asking to run two tools with Review, Deny all and Approve all buttons" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Add the rewritten ads next to the old ones: a new responsive search ad in the same Google ad group and a new ad in the same Meta ad set. Keep the old ads running and show me the plan before you change anything." />
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **Reading runs freely, writing waits for you.** With **Writes** on, every new or changed ad waits for **Approve all** or **Review**. With **Skip**, the default, the agent acts on its own — fine for drafting copy, not for live ads.
+- **Test new against old.** Keep both versions in the same ad group or ad set so they get the same audience. After two to four weeks, ask the agent which one won on conversions and cost per result, then pause the loser.
+- **Make the review monthly.** On **Rewrite my weakest ads**, open **Run** and choose **Every month** under **Repeat**. Ryze sets it up as a [scheduled task](/agent/schedules) and sends the result by email or Slack; the card then shows **Active** and **Manage**.
+
+## What you get
+
+- A score for every live ad on clarity, offer and proof, next to its results
+- New text for the five weakest, old and new side by side
+- Google's **Best / Good / Low** rating for each headline and description, with replacements for the Low ones
+- 15 headlines and 4 descriptions for any landing page, grouped by angle and within Google's character limits
+- New ads live next to the old ones only after you approve
+
+## If it didn't work
+
+- **The agent asks which account to use.** Several accounts are connected. Pick one, or set the default — see [Multiple accounts](/integrations/multiple-accounts).
+- **The copy sounds generic.** The agent had little to work from. Give it the landing page, your best reviews or your offer, and ask again.
+- **No asset ratings.** Google needs enough impressions before it rates headlines; new ads and low-traffic ad groups show none yet.
+- **An ad changed without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I write ad copy that converts?">
+    Be specific: the product, one concrete benefit, proof (a rating, a number of customers) and the offer. Run **Write Google search ads** for a page, or **Rewrite my weakest ads** to see where your current ads are vague, then judge the new versions by conversions, not clicks.
+  </Accordion>
+  <Accordion title="How do I A/B test ad copy?">
+    Add the new version next to the old one in the same Google ad group or Meta ad set, change one thing at a time — the angle, the offer or the headline — and give both a few weeks of spend. Then ask the agent: "Which of these two ads won on cost per conversion?"
+  </Accordion>
+  <Accordion title="What do Google's asset ratings and ad strength mean?">
+    Ad strength (Poor to Excellent) tells you how varied and relevant the headlines and descriptions in a responsive search ad are. Each asset is also rated **Best**, **Good** or **Low** once it has enough impressions. Ask Ryze to pull both and replace the **Low** ones — see step 4.
+  </Accordion>
+  <Accordion title="Which headlines should I pin?">
+    Pin as little as possible: pinning limits the combinations Google can test. Pin only what must always show — usually the product name in position 1. **Write Google search ads** marks which ones to pin.
+  </Accordion>
+  <Accordion title="Can low ad relevance make my clicks more expensive?">
+    Yes. Ad relevance is part of Quality Score. Run **Pay less per click** in **Templates → Ads**: it finds keywords with a low Quality Score and says whether the ad, the expected click rate or the landing page is the weak part.
+  </Accordion>
+  <Accordion title="Can I do this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and ask the same prompts there.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Create and refresh ad creatives" icon="image" href="/how-to/create-and-refresh-ad-creatives">
+    New images and text for tired Meta ads.
+  </Card>
+  <Card title="Find ads that bring sales" icon="chart-line" href="/how-to/find-ads-that-bring-sales">
+    Which ads sell, and why.
+  </Card>
+  <Card title="Launch a Google Search campaign" icon="magnifying-glass" href="/how-to/launch-google-search-campaign">
+    Keywords, ads and budget, built paused for review.
+  </Card>
+  <Card title="Templates" icon="book-open" href="/agent/templates">
+    How templates, Run once and Repeat work.
+  </Card>
+</CardGroup>

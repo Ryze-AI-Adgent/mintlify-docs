@@ -1,0 +1,133 @@
+---
+title: "How to plan a month of social posts with Ryze"
+sidebarTitle: "Plan a month of social posts"
+description: "Ryze looks at what worked on your Instagram, Facebook, TikTok, YouTube, LinkedIn and Threads, plans a month of posts with captions, times and media, and puts them on one calendar to edit and schedule."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Social package ($99/month per website) · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect your social accounts, ask the AI Marketer to plan a month of posts from what got reach and clicks lately, review the plan, and let it put the posts on your **Calendar**. Edit any post in the composer, then turn on **Plan this week's posts** so next week's posts are proposed for your OK every week.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Instagram, Facebook, TikTok, YouTube, LinkedIn, Threads.
+  </Card>
+  <Card title="2. Plan" icon="wand-magic-sparkles">
+    The agent drafts a month from what worked.
+  </Card>
+  <Card title="3. Schedule" icon="calendar">
+    Edit on the **Calendar**, posts go out on time.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| What | Why | Required |
+|---|---|---|
+| [Social package](/plans/overview#channel-packages) | Calendar, composer, scheduling and publishing | Yes |
+| [Instagram, Facebook, TikTok, YouTube, LinkedIn or Threads](/social/overview#connect-your-social-accounts) | Where posts go out, and the numbers the plan is built on | At least one |
+| [Media library](/workspaces/media) | Product photos and videos the agent picks for each post | Recommended |
+| [Brand](/agent/context) | Your offer and tone of voice, so captions sound like you | Recommended |
+
+## Steps
+
+<Steps>
+  <Step title="Subscribe and connect your accounts">
+    Without the package, the Social pages show **Unlock Social** with **Subscribe**. Then click **Connect a social account** on the Social page, or open **Integrations** and pick the **Social** filter. For Facebook pick the **Page**; for LinkedIn pick who to **Post as**. Instagram and Threads need a Business or Creator account — see [Connect your social accounts](/social/overview#connect-your-social-accounts).
+  </Step>
+  <Step title="Give the agent something to work with">
+    Upload product photos and short videos to **Media** in the sidebar — the agent picks from there first. Check **Tone of voice** in **Brand**: a specific tone ("warm, short sentences, no hype") gives captions that don't sound generic.
+  </Step>
+  <Step title="Ask for a month of posts">
+    Open **Social → Calendar** and press **AI Marketer** (or ⌘J). Ask for the month in one message: networks, how many posts a week, and that you want to see the plan first. The agent reads the last weeks of your posts — reach, views, saves, clicks — and comes back with what worked and a week-by-week plan: day, time, network, caption and the photo or video each post needs.
+
+    <Frame caption="Social → Calendar with the AI Marketer: a month planned from last month's numbers">
+      <img src="/images/how-to/social-plan-plan.png" alt="Empty calendar week with the agent panel showing a four-week plan of three posts a week" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Plan a month of posts for Instagram and Facebook, starting next Monday. Look at what got the most reach and clicks in the last 30 days, then give me three posts a week with the day, time, network, caption and the photo or video each one needs from Media. Show me the whole plan first." />
+
+    Change anything in the chat — "move the gift guide to Tuesday", "make the reels shorter", "add a post for the Dec 15 order deadline". When the plan is right, say so. Creating posts is a change, so with **Approve write & delete** (shown as **Writes** under the message box) the agent asks before it adds them.
+  </Step>
+  <Step title="Review the month on the Calendar">
+    **Calendar** shows one week at a time — use the arrows to move between weeks and **All networks** to look at one network. Posts with a time show as **Scheduled**; a post saved without a time is a **Draft** and stays until you schedule it. A post the agent proposed and is waiting for you shows **Needs you** with **Reject** and **Approve**. An empty day says **Nothing planned** with **Plan a post**.
+
+    <Frame caption="Social → Calendar: scheduled posts and one proposal waiting for approval">
+      <img src="/images/how-to/social-plan-calendar.png" alt="Calendar week Dec 7–13 with scheduled posts on Instagram and Facebook and an approval row with Reject and Approve" />
+    </Frame>
+  </Step>
+  <Step title="Edit and schedule any post">
+    Click a post, then **Edit**. Change the caption — the counter shows characters against the shortest limit of the networks you picked — swap media with **Add media**, or click **Rewrite with AI** for three new versions in your brand voice. Under **Post to**, tick the networks; for Instagram you can turn on **Trial reel**. **Preview** shows the post per network. Click **Schedule**, pick **Date** and **Time** and confirm, or **Save changes** to keep the current time.
+
+    <Frame caption="Edit post: caption, media, networks, preview and the Schedule window">
+      <img src="/images/how-to/social-plan-composer.png" alt="Edit post page with caption, one photo, Instagram and Facebook ticked, and the Schedule post window open" />
+    </Frame>
+  </Step>
+  <Step title="Keep it going every week">
+    Open **AI Marketer → Templates** and pick the **Social** chip. Click **Every week** on **Plan this week's posts** — five posts for Instagram and Facebook from your brand and what worked last month, scheduled only when you approve them. Add **What to post more of** the same way: it ranks your posts by reach, saves and link clicks and gives three ideas built from the winners.
+
+    <Frame caption="Templates → Social: the button on each card is how often it repeats">
+      <img src="/images/how-to/social-plan-tpl.png" alt="Social templates with Plan this week's posts and its run menu open: Run once, Every day, Every week, Every month" />
+    </Frame>
+
+    <RunInRyze label="Or set your own rhythm" prompt="Every Sunday, plan next week's posts for Instagram, Facebook and LinkedIn — three for Instagram and Facebook, two for LinkedIn — based on what got the most reach and clicks the week before. Propose them for my approval with the time and the media from Media." />
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **In chat** — the **Tool approvals** picker decides. With **Approve write & delete** the agent asks before it creates or deletes posts; with **Skip all approvals**, the default, it goes ahead without asking. See [Tool approvals](/agent/chat#tool-approvals).
+- **From scheduled tasks** — weekly plans arrive as proposals: on the **Calendar** as **Needs you** and in the [Inbox](/agent/approvals#proposals-from-scheduled-tasks). Nothing goes out until you approve it.
+- **Turning it off** — open **AI Marketer → Schedules** and pause or delete the task. See [Scheduled tasks](/agent/schedules).
+
+## What you get
+
+- A month of posts on one calendar across every connected network, each with a caption, a time and its media
+- A plan built on your own numbers — which formats and times brought reach and clicks — not a generic content calendar
+- A short list of the photos or videos you still need to shoot, so nothing gets stuck on the day
+- A weekly rhythm: new posts proposed every week, scheduled only when you say yes
+- Per-network results on each post afterwards, so next month's plan starts from what actually worked
+
+## If it didn't work
+
+- **The agent says it can't see any results.** Numbers appear after an account is connected and has posts. Click **Sync now** on the Social page, or ask for a plan built from your Brand and Media instead.
+- **A post shows Failed or Partly sent.** Open it: **By network** shows the reason. Use **Send again**, or **Reconnect** if the account was disconnected. See [If something goes wrong](/social/posts#if-something-goes-wrong).
+- **Instagram, TikTok or YouTube won't take a post.** They need a photo or video on every post (YouTube exactly one video). Add media or remove that network under **Post to**.
+- **A weekly run didn't happen.** Check the task's history in **Schedules** — runs are skipped when the plan is paused or credits ran out.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I schedule Instagram posts?">
+    Connect an Instagram Business or Creator account, open a post, tick **Instagram** under **Post to**, add a photo or video, then click **Schedule** and pick the date and time. Or ask the agent to schedule it for you.
+  </Accordion>
+  <Accordion title="Can I schedule LinkedIn, TikTok and Threads posts too?">
+    Yes. Connect them under **Integrations → Social** and pick them under **Post to**. Captions stop at 3,000 characters on LinkedIn, 2,200 on TikTok and 500 on Threads; TikTok needs a video or photos on every post. See [What each network takes](/social/posts#what-each-network-takes).
+  </Accordion>
+  <Accordion title="Can AI write social media content for an ecommerce store?">
+    Yes — the agent writes from your Brand profile and the products and photos you've uploaded, and plans around what got reach and clicks on your accounts — product-in-use shots, gift guides, order deadlines. You edit and approve every post before it's scheduled.
+  </Accordion>
+  <Accordion title="Can one post go to several networks at once?">
+    Yes. Tick several networks under **Post to** and **Preview** shows each version. The caption counter uses the shortest limit among the networks you picked.
+  </Accordion>
+  <Accordion title="Does planning posts cost credits?">
+    The Social package doesn't add credits; asking the agent to plan or write posts uses your plan's credits like any agent work. See [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Get a weekly marketing report" icon="chart-line" href="/how-to/weekly-marketing-report">
+    One weekly recap of ads, traffic and sales, by email or Slack.
+  </Card>
+  <Card title="Create and refresh ad creatives" icon="image" href="/how-to/create-and-refresh-ad-creatives">
+    Turn what works on social into new ads.
+  </Card>
+</CardGroup>
