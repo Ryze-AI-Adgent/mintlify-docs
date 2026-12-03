@@ -1,0 +1,145 @@
+---
+title: "How to turn competitors' ads into better creatives with Ryze"
+sidebarTitle: "Turn competitors' ads into creatives"
+description: "See the Facebook, Instagram, Google and LinkedIn ads your competitors keep paying for, find the angles that work, and get your own versions built from your product and your proof."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Track up to five competitors in **Ads → Competitor Ads** and Ryze pulls their live Meta, Google and LinkedIn ads into one feed. Filter for the ads that have run 90+ days — the ones they keep paying for — then run **Ads inspired by competitors' best ones** or click **Iterate with AI** on a single ad to get your own version, built from your product and your reviews, not their claims.
+
+<CardGroup cols={3}>
+  <Card title="1. Track" icon="binoculars">
+    Up to 5 competitors, all platforms in one feed.
+  </Card>
+  <Card title="2. Spot winners" icon="calendar-days">
+    Ads still live after 90+ days.
+  </Card>
+  <Card title="3. Rebuild" icon="wand-magic-sparkles">
+    Same angle, your product and proof.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| Nothing to see competitors' ads | Competitor Ads and the chat search read public ad libraries — no ad account connection needed | — |
+| [Meta Ads](/integrations/meta-ads) | Putting your new versions live and comparing them with your own results | Recommended |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Product photos, prices and reviews for your versions | Recommended |
+
+## Steps
+
+<Steps>
+  <Step title="Track your competitors">
+    Open **Ads → Competitor Ads** in the sidebar and switch to **Tracked Competitors**. The first time, click **Discover competitors**: Ryze finds brands running ads in your space and you pick the ones to track. Or click **Add competitor**, enter the **Brand name** and the **Domain** their ads link to, and click **Track**.
+
+    You can track up to 5 competitors per workspace. The first sync usually takes 3–5 minutes; **Re-sync** pulls fresh ads for every brand on demand.
+
+    <Frame caption="Ads → Competitor Ads → Tracked Competitors, filtered to ads running 90+ days">
+      <img src="/images/how-to/compads-tracked.png" alt="Competitor Ads page with three tracked brands as chips, filters set to 90+ days and Active, and a grid of their ads" />
+    </Frame>
+  </Step>
+  <Step title="Filter for the ads they keep paying for">
+    An ad a brand keeps running for months is the closest thing to a proven winner you can see without their data. Set the duration filter to **90+ days** and status to **Active**. Then narrow it down:
+
+    - Click a brand's chip to see only its ads, or **All brands** for everything.
+    - **Platform** — Google, Meta or LinkedIn. **Format** — text, image or video.
+    - **Explore** shows live ads from other brands in your industry, even ones you don't track. Like what you see? Use the track button on the ad.
+
+    Look for the pattern, not the single ad: the same hook, offer or format showing up across several long-running ads is the angle worth answering.
+  </Step>
+  <Step title="Open an ad and rebuild it">
+    Click any ad to open it. You see the format, platform, how many days it has run and whether it's still active, plus a link to the original.
+
+    Click **Iterate with AI** (text and image ads). A chat opens with the ad's image attached: if the ad has copy, Ryze writes 3 stronger variations of it; if it doesn't, it creates your own version of the ad. Keep going in the chat — "use our travel mug and our 4.8★ rating", "make it 4:5 for feed" — until it's yours.
+
+    <Frame caption="An opened ad: format, platform, days running, status and Iterate with AI">
+      <img src="/images/how-to/compads-lightbox.png" alt="Competitor ad opened in a side sheet showing Image, Meta, 142 days, Active and the Iterate with AI button" />
+    </Frame>
+  </Step>
+  <Step title="Or let Ryze study all of them at once">
+    Open **AI Marketer → Templates**, pick the **Ads** chip and type `competitor` in the search. On **Ads inspired by competitors' best ones**, click **Run** and choose **Run once**. The agent finds the ads your competitors have run longest in the Meta Ad Library, says which angles and formats they keep paying for, and makes three ads for your brand that do the same job with your own proof and offer — each one next to the competitor ad it answers. No copied claims or assets.
+
+    <Frame caption="Templates → Ads, search “competitor”: Run opens Run once and Repeat">
+      <img src="/images/how-to/compads-tpl.png" alt="Templates page with the Ads chip, the card Ads inspired by competitors' best ones and the Run menu open" />
+    </Frame>
+
+    The result opens in the agent panel; click **Open as full chat** for a bigger view.
+
+    <Frame caption="Their longest-running ads, the angle behind each, and your three versions">
+      <img src="/images/how-to/compads-chat.png" alt="Chat with a table of competitor ads, days running and angles, followed by three new creatives for Acme Store" />
+    </Frame>
+
+    For an online store, the **Online store** collection on Templates also has **Steal what works for competitors**: it asks you to confirm the competitor list, breaks down the hook, offer and format of their longest-running ads and writes your versions of the three strongest patterns.
+
+    <RunInRyze label="Or ask in your own words" prompt="Look up the ads competitor.com has been running for more than 60 days in the Meta Ad Library. Tell me which hooks, offers and formats they keep paying for, then make 3 ads for my best-selling product that use the same angles with my own reviews and prices. Show each competitor ad next to mine." />
+  </Step>
+  <Step title="Put your versions live">
+    Every creative you make lands in **Ads → Ad Creatives**. When you're happy, ask the agent to add them to a Meta ad set — paused, so you can check them first. Before you do, set the approvals button in the message box to **Approve write & delete** (it then shows **Writes**), so nothing changes in your account until you click **Approve**. See [Tool approvals](/agent/chat#tool-approvals).
+
+    <RunInRyze label="Or ask in your own words" prompt="Add the three creatives we just made to my Prospecting ad set as new ads, paused. Show me the plan first and change nothing until I approve." />
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **Get an email when a competitor launches something new.** Click the bell on a competitor's chip. Ryze refreshes tracked competitors' ads once a week and sends one email with who launched what — no new ads, no email. Alerts are off by default.
+- **Make the study monthly.** On **Ads inspired by competitors' best ones**, open **Run** and choose **Every month** under **Repeat**. Ryze sets it up as a [scheduled task](/agent/schedules) and sends the result by email or Slack; the card then shows **Active** and **Manage**.
+- **Nothing goes live on its own with Writes on.** Looking at competitors and making creatives only reads and generates. Uploading to Meta is a change, and with **Writes** it waits for your approval.
+
+## What you get
+
+- One feed of your competitors' live ads across Meta, Google and LinkedIn, with how long each has run
+- The angles and formats they keep paying for, named and compared
+- Your own versions built from your product, prices and reviews — not copies of theirs
+- An email when a tracked competitor launches new ads
+
+Searching the Meta Ad Library from chat costs 0.5 credits per search; creatives are billed as in [AI Creatives](/paid-ads/ai-creatives). See [Credits](/agent/credits).
+
+## If it didn't work
+
+- **No ads for a competitor.** Check that the brand name matches their Facebook page and the domain is the one their ads link to. To fix either, stop tracking the brand (trash icon on its chip), add it again and click **Re-sync**. The brand may also not be running ads right now. More in [Competitor Ads](/paid-ads/competitors).
+- **A red or amber dot on a chip.** Hover it: either no ad library page was found for the brand, or the last sync failed. Fix the domain or click **Re-sync**.
+- **No Iterate with AI button.** It's there for text and image ads, not video. For a video, ask the agent in chat to write a script on the same angle.
+- **The new ads look generic.** The agent had no good product photo. Connect your store or upload clean shots to **Media**, then ask again.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I see a competitor's Facebook and Instagram ads?">
+    Track the brand in **Ads → Competitor Ads**, or just ask in chat: "Show me the ads brand.com is running on Facebook". The agent searches the public Meta Ad Library by domain, Facebook page or keyword and returns the ads with their image or video, copy, start date and days running — 5 by default, more if you ask.
+  </Accordion>
+  <Accordion title="How do I search the Meta Ad Library by keyword?">
+    Ask the agent with a keyword instead of a brand — for example "Search the Meta Ad Library for travel mug ads running in the US". You get a mixed scan of everyone advertising on that term, which is a quick way to find competitors you didn't know about.
+  </Accordion>
+  <Accordion title="Can I see competitors' Google ads, like in the Google Ads Transparency Center?">
+    Yes. For every tracked competitor, Ryze pulls their Google ads by domain, in your workspace's target market, into the same feed. Pick **Google** in the platform filter to see only those.
+  </Accordion>
+  <Accordion title="How do I see a competitor's LinkedIn ads?">
+    Tracked competitors' LinkedIn ads come into the feed too — Ryze finds them by the advertiser name. Pick **LinkedIn** in the platform filter.
+  </Accordion>
+  <Accordion title="Can Ryze find the keywords my competitors target?">
+    Ask the agent which keywords a competitor's domain shows up for in Google search, with the search volume for each. Then compare them with your own search terms — the **Find searches worth their own ads** and **Find Google Ads waste** templates show which of yours already pay off.
+  </Accordion>
+  <Accordion title="Can I do this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and ask the same prompts there.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Create and refresh ad creatives" icon="image" href="/how-to/create-and-refresh-ad-creatives">
+    Spot tired ads and swap in new ones.
+  </Card>
+  <Card title="Find ads that bring sales" icon="chart-line" href="/how-to/find-ads-that-bring-sales">
+    Judge your new versions by purchases, not clicks.
+  </Card>
+</CardGroup>

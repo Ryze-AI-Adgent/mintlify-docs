@@ -341,14 +341,18 @@
               "how-to/create-and-refresh-ad-creatives",
               "how-to/scale-ad-budget-without-raising-cpa",
               "how-to/lower-customer-acquisition-cost",
-              "how-to/improve-roas"
+              "how-to/improve-roas",
+              "how-to/clean-up-negative-keywords",
+              "how-to/write-ad-copy",
+              "how-to/competitor-ads-into-better-creatives"
             ]
           },
           {
             "group": "Reporting and tracking",
             "pages": [
               "how-to/weekly-marketing-report",
-              "how-to/check-conversion-tracking"
+              "how-to/check-conversion-tracking",
+              "how-to/ad-spend-and-tracking-alerts"
             ]
           },
           {
@@ -365,6 +369,12 @@
             "pages": [
               "how-to/increase-shopify-sales",
               "how-to/get-more-leads"
+            ]
+          },
+          {
+            "group": "Social",
+            "pages": [
+              "how-to/plan-month-of-social-posts"
             ]
           }
         ]
