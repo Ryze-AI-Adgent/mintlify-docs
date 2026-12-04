@@ -1,0 +1,146 @@
+---
+title: "How to run Microsoft (Bing) Ads with Ryze"
+sidebarTitle: "Run Microsoft (Bing) Ads"
+description: "Connect Microsoft Advertising and Ryze audits your account, checks the UET tag and conversion goals, copies your best Google Search campaign over paused, and makes changes only after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Microsoft Ads in **Integrations**, set the approvals button to **Writes**, and ask the agent what you need in plain words: an account audit, a conversion tracking check, or a copy of your best Google Search campaign built **paused** in Microsoft Ads. The agent reads campaigns, search terms, keywords, conversion goals and Microsoft's own bid and budget suggestions, and stops for your approval before it changes anything.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Microsoft Ads, and Google Ads if you run it.
+  </Card>
+  <Card title="2. Check" icon="magnifying-glass-chart">
+    Audit the account and the tracking.
+  </Card>
+  <Card title="3. Build and approve" icon="circle-check">
+    New campaigns start paused.
+  </Card>
+</CardGroup>
+
+Microsoft Advertising shows your ads on Bing, Yahoo and DuckDuckGo. Clicks are often cheaper than on Google, so a Search campaign that already works on Google is usually the fastest thing to bring over.
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Microsoft Ads](/integrations/ad-platforms#microsoft-ads) | Campaigns, ad groups, ads, keywords, search terms, reports, UET tags and conversion goals | Yes |
+| [Google Ads](/integrations/google-ads) | The Search campaigns, keywords and negatives to copy over | If you want to bring Google campaigns over |
+| [Google Analytics](/integrations/google-analytics) or [Shopify](/integrations/shopify) | Checks that Microsoft conversions match real sales | Recommended |
+
+## Steps
+
+<Steps>
+  <Step title="Connect Microsoft Ads">
+    Open **Integrations** in the sidebar, pick **Advertising** and click **Connect** on **Microsoft Ads**. Ryze first asks how you sign in to Microsoft Advertising: **Microsoft account** or **Google account**. Pick the one you actually use at ads.microsoft.com, click **Continue** and finish the sign-in.
+
+    <Frame caption="Connect Microsoft Ads: choose how you sign in">
+      <img src="/images/how-to/bing-connect.png" alt="Connect Microsoft Ads dialog with Microsoft account and Google account tabs and a Continue button" />
+    </Frame>
+
+    One login can open several Microsoft Advertising accounts. Pick the one the agent should use by default under [Agent default accounts](/integrations/multiple-accounts#agent-default-accounts), or name the account in your message.
+  </Step>
+  <Step title="Make the agent ask before it changes your account">
+    At the bottom of the message box, click the approvals button — it shows **Skip** by default — and choose **Approve write & delete**. The button then shows **Writes**: the agent reads Microsoft Ads freely but stops before it creates, edits or deletes anything. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Audit the account">
+    Ask for an audit in the chat on **Home**. The agent runs Microsoft Ads reports for campaigns, search terms and keywords, and reads Microsoft's budget and bid suggestions. You get spend, conversions and cost per conversion by campaign, search terms that spend without converting, keywords with a low quality score and campaigns that run out of budget.
+
+    <RunInRyze label="Or ask in your own words" prompt="Audit my Microsoft Ads account for the last 30 days: what spends without converting, which search terms to block, keywords with low quality score, and where the budget runs out. Change nothing yet." />
+
+    <Frame caption="An audit of the Microsoft Ads account in chat">
+      <img src="/images/how-to/bing-audit.png" alt="Agent reply with a table of Microsoft Ads campaigns by spend, conversions, cost per conversion and ROAS, and a list of waste, quality score and budget findings" />
+    </Frame>
+
+    Money in Microsoft Ads reports is in the ad account's billing currency. If your store sells in another currency, the agent converts before it calculates ROAS and says which currency each figure is in.
+  </Step>
+  <Step title="Check conversion tracking">
+    Microsoft Ads counts conversions through the **UET tag** on your site and the **conversion goals** in your account. Ask the agent to check both: it reads your UET tags and every conversion goal with its status — for example *Recording conversions*, *No recent conversions* or *Tag unverified* — and explains what's wrong. If a goal is set up incorrectly, it can change the goal in Microsoft Ads after you approve.
+
+    <Frame caption="UET tag and conversion goals checked in chat">
+      <img src="/images/how-to/bing-tracking.png" alt="Agent reply with a table of conversion goals, what each counts and its status, and the reason Purchase records no sales" />
+    </Frame>
+
+    Fix tracking before you cut keywords or raise budgets — with broken goals every keyword looks like waste. For Google Ads and your site, see [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+  </Step>
+  <Step title="Bring your best Google campaign over">
+    Connect Google Ads too, then ask the agent to copy a Search campaign. It reads the campaign in Google Ads and builds the same ad groups, keywords, responsive search ads and negatives in Microsoft Ads, with the budget and location you set. Ask for it **paused** so nothing spends until you've checked it.
+
+    <RunInRyze label="Or ask in your own words" prompt="Copy my best Google Search campaign to Microsoft Ads: same ad groups, keywords, ads and negatives, $20/day, United States. Create it paused." />
+
+    Because the button is on **Writes**, the agent stops above the message box with **Agent wants to run N tools**. Click **Review** to see exactly what it will create, then **Approve all** — or **Deny all** to stop.
+
+    <Frame caption="The agent waits for your approval before it writes to Microsoft Ads">
+      <img src="/images/how-to/bing-approve.png" alt="Approval bar with Agent wants to run 4 tools, Review, Deny all and Approve all above the message box" />
+    </Frame>
+
+    Check the new campaign at ads.microsoft.com, then enable it there or tell the agent "enable it".
+  </Step>
+  <Step title="Approve the clean-up">
+    Answer the audit in the same chat — "add those negatives", "move $15 a day from Gifts to Brand", "pause Gifts". Each change goes through the same approval bar.
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **What changes:** only what you approve while the button is on **Writes**. New campaigns are created paused when you ask for it.
+- **Undo:** pause or remove anything in Microsoft Ads, or ask the agent to undo a change. Deletions in Microsoft Ads can't be reversed — on **Writes** the agent asks before every delete, so prefer pausing.
+- **Let the agent run a campaign:** [Managed Campaigns](/paid-ads/managed-campaigns) work on Microsoft Ads too. Under **Ads → Managed Campaigns → New Managed Campaign**, pick **Microsoft** in **Where should it run?** — the agent builds and runs its own campaign and never edits yours.
+- **Repeat the check:** after an audit, ask the agent to run it every week. It becomes a [scheduled task](/agent/schedules) that sends the result by email or Slack; changes it wants to make still need your approval.
+
+## What you get
+
+- A Microsoft Ads audit with money next to each finding: waste, quality score, budget limits
+- A clear answer on whether the UET tag and each conversion goal actually count conversions
+- Your best Google Search campaign rebuilt in Microsoft Ads, paused, ready to review
+- Microsoft Ads spend, clicks and CPC next to your other platforms on the **Ads Performance** dashboard — see [Analytics dashboards](/analytics/performance)
+
+## If it didn't work
+
+- **"Microsoft Advertising knows this email under a different sign-in type…"** You picked the wrong tab. Connect again and choose how you really sign in at ads.microsoft.com: **Google account** or **Microsoft account**.
+- **"Your organization's Microsoft 365 settings block Ryze…"** Your work account needs admin approval. Sign in with the personal Microsoft account that owns your Microsoft Advertising login, or ask your admin — details in [Connect other ad platforms](/integrations/ad-platforms#microsoft-ads).
+- **The agent asks which account to use.** Several accounts are connected. Answer in chat, or set an [agent default account](/integrations/multiple-accounts#agent-default-accounts).
+- **It changed something without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete** for next time.
+- **Zero conversions everywhere.** The UET tag or the goals are broken. Run the tracking check in step 4 first.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I set up conversion tracking in Microsoft (Bing) Ads?">
+    Two parts: a UET tag on every page of your site, and a conversion goal for each action you count — a purchase, a lead, a signup. The tag is created in Microsoft Ads and added to your site's code; the goal tells Microsoft which page or event counts. Ask the agent to check both: it reads your UET tags and conversion goals, says which ones record conversions and which don't, and can fix a goal's settings after you approve.
+  </Accordion>
+  <Accordion title="What should a Microsoft Ads account audit check?">
+    Working conversion tracking first, then search terms that spend without converting, missing negatives, keywords with a low quality score, campaigns limited by budget, and campaigns whose cost per conversion is far above the rest. The audit prompt in step 3 covers all of these in one pass.
+  </Accordion>
+  <Accordion title="Can I import my Google Ads campaigns into Microsoft Ads?">
+    Yes. Connect both platforms and ask the agent to copy a campaign: it reads the ad groups, keywords, ads and negatives in Google Ads and creates them in Microsoft Ads, paused if you ask. Review the result before you enable it — Microsoft has its own ad review and its search volumes are smaller, so budgets usually start lower.
+  </Accordion>
+  <Accordion title="How do I rank higher on Bing?">
+    For ads, position depends on your bid and your quality score: ads and landing pages that match the search. The audit shows keywords with a low quality score and what to change. For organic results, Bing rewards the same basics as Google — useful pages, clean technical SEO and links — see [How to grow organic traffic with Ryze](/how-to/grow-organic-traffic).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Clean up negative keywords" icon="filter-circle-xmark" href="/how-to/clean-up-negative-keywords">
+    A weekly search terms sweep for Google and Microsoft Ads.
+  </Card>
+  <Card title="Launch a Google Search campaign" icon="magnifying-glass" href="/how-to/launch-google-search-campaign">
+    Plan and build a Search campaign from scratch.
+  </Card>
+  <Card title="Check your conversion tracking" icon="crosshairs" href="/how-to/check-conversion-tracking">
+    Make sure every platform counts real sales or leads.
+  </Card>
+  <Card title="Get a weekly marketing report" icon="chart-line" href="/how-to/weekly-marketing-report">
+    Spend, results and what to do next, every week.
+  </Card>
+</CardGroup>

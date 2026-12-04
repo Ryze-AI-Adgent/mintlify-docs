@@ -1,0 +1,153 @@
+---
+title: "How to get your first sales from Meta ads with Ryze"
+sidebarTitle: "First sales from Meta ads"
+description: "Never run Facebook or Instagram ads before? Ryze picks your best sellers, writes the ads and builds your first Meta sales campaign — paused, so nothing spends until you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads, Agency or Shopify CRO plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Meta Ads and your store, make sure purchases reach Meta, then run the **Launch my first campaign** template. The agent explains every choice in one plain line — platform, budget, targeting, ads — and creates the campaign **paused** in your ad account. You check it, switch it on, and Ryze watches what sells from there.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Meta Ads, Shopify, purchases tracked.
+  </Card>
+  <Card title="2. Build" icon="wand-magic-sparkles">
+    One template, created paused.
+  </Card>
+  <Card title="3. Launch" icon="rocket">
+    Review, switch on, keep what sells.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Meta Ads](/integrations/meta-ads) | Where the campaign, ad set and ads are created. Admin access lets Ryze make changes | Yes |
+| [Shopify](/integrations/shopify) | Best sellers, prices and product photos for the ads | Recommended for stores |
+| [Ryze Pixel](/paid-ads/ryze-pixel) | Sends purchases to Meta server-side, so Meta learns who buys | If Meta doesn't see your purchases yet |
+
+## Steps
+
+<Steps>
+  <Step title="Connect Meta Ads and your store">
+    Open **Integrations**, connect **Meta Ads** and **Shopify**. If you have several ad accounts, pick the one for this store — see [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Make sure Meta sees your purchases">
+    A sales campaign optimizes for purchases, so Meta has to receive them. The quickest check: in **Templates**, run **Check that purchases are tracked** — it compares purchases in Meta, Google and analytics with your real orders.
+
+    No purchases reaching Meta? Install [Ryze Pixel](/paid-ads/ryze-pixel), open its **Destinations** tab, click **Add destination** and pick **Meta Ads**. Choose your ad account, then a dataset — or **Create new “Ryze Pixel”** and Ryze creates it through the API. Send a test event if you like, then click **Enable destination**.
+
+    <Frame caption="Ryze Pixel → Add destination → Meta Ads">
+      <img src="/images/how-to/meta-first-pixel.png" alt="Add destination dialog with Meta Ads selected, an ad account, Create new Ryze Pixel dataset and Enable destination button" />
+    </Frame>
+
+    <Warning>
+    If the Shopify Facebook & Instagram app already sends purchases to Meta server-side, adding the Meta destination would count them twice. Keep one of the two.
+    </Warning>
+  </Step>
+  <Step title="Ask before anything is created">
+    At the bottom of the message box on **Home**, click the approvals button and choose **Approve write & delete**. The button shows **Writes**: the agent reads freely but asks before it creates anything in your ad account. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Run Launch my first campaign">
+    Open **AI Marketer → Templates**, pick the **Ads** chip and search `first campaign`. On **Launch my first campaign**, open the menu on the main button and choose **Run once**. In the **Online store** collection the same card reads "Best sellers picked, ads written and a sales campaign launched on Meta."
+
+    <Frame caption="Templates → Ads: Launch my first campaign with the Run once menu">
+      <img src="/images/how-to/meta-first-tpl.png" alt="Templates page with the Ads chip, Launch my first campaign card and its Run menu open" />
+    </Frame>
+
+    The template picks the platform itself. Since you want Meta, say so — or start from this prompt instead:
+
+    <RunInRyze label="Start your first Meta campaign" prompt="I've never run ads before. Launch my first sales campaign on Meta (Facebook and Instagram): pick my 3 best-selling products from Shopify, suggest a starter daily budget, set targeting and write one image ad per product. Explain every choice in one plain line and create everything paused for my review." />
+  </Step>
+  <Step title="Review the plan">
+    Before building anything, the agent lays out each choice with a one-line reason: which products and why, the goal (sales, optimized for purchases), the daily budget, the audience and the ad copy. Change anything by replying in plain words — "make it $20 a day", "only the US and Canada", "use the gift set instead".
+
+    <Frame caption="The agent's plan: products, goal, budget, targeting and ads, each explained">
+      <img src="/images/how-to/meta-first-plan.png" alt="Agent panel with a first Meta campaign plan: best sellers table, goal, budget, targeting and ads" />
+    </Frame>
+  </Step>
+  <Step title="Approve the build">
+    Reply "yes". Because approvals are on **Writes**, the panel shows **Agent wants to run N tools** — click **Review** to see each call, or **Approve all**. The agent uploads your product images and creates the campaign, ad set and ads, all paused.
+
+    <Frame caption="The agent asks before it creates anything in Meta">
+      <img src="/images/how-to/meta-first-approve.png" alt="Approval bar with Review, Deny all and Approve all for creating a paused Meta campaign" />
+    </Frame>
+  </Step>
+  <Step title="Switch it on">
+    Look the campaign over in Meta Ads Manager, then turn it on there — or tell the agent "activate the campaign". Give it a few days before judging: Meta needs purchases to learn who buys.
+  </Step>
+</Steps>
+
+## Prefer the agent to run it for you?
+
+[Managed Campaigns](/paid-ads/managed-campaigns) go one step further: you set the mandate and the agent creates, launches and keeps reviewing the ads in its own "[Managed by Ryze]" campaign. Open **Ads → Managed Campaigns**, click **New Managed Campaign**, pick **Meta**, then under **What should it drive?** choose **More sales (Purchase)**. Next to each goal you see how many of those events your account recorded in the last 30 days — a zero means tracking isn't ready yet.
+
+<Frame caption="Managed Campaigns: pick the goal the agent optimizes for">
+  <img src="/images/how-to/meta-first-goal.png" alt="Create campaign dialog with More sales (Purchase) selected and event counts for the last 30 days" />
+</Frame>
+
+## Approvals and autopilot
+
+- On **Writes**, every create, edit or pause waits for your click. On **Skip**, the agent acts on its own — fine once you trust it, not for your first campaign.
+- After the first week, make two templates repeat: **Find ads that spend and never sell** and **Catch tired ads before they waste money**, both weekly. They only pause what you approve. Results land as [scheduled tasks](/agent/schedules) by email or Slack, and proposals go to **Home → Needs you**.
+
+## What you get
+
+- A Meta sales campaign built around products that already sell, with every choice explained
+- Ads written from your product photos and prices — nothing live until you say so
+- A weekly check that flags ads spending without sales and creatives people are tired of
+
+## If it didn't work
+
+- **The agent suggested Google instead of Meta.** The template picks a platform for your business. Name Meta in your message, or use the prompt above.
+- **The agent can't create the campaign.** Your Meta connection needs Admin access on the ad account to make changes — see [Meta Ads](/integrations/meta-ads).
+- **The campaign is live but shows no purchases.** Meta isn't receiving them. Run **Check that purchases are tracked**, or follow [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **Purchases look doubled in Meta.** Both the Shopify app and Ryze Pixel are sending them. Keep one.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Are Facebook ads worth it for a small online store?">
+    They're often the fastest way to put products in front of people who don't know you yet — and a small, paused-first test shows you within days whether it's working. Start with your best sellers and a budget you're comfortable losing while Meta learns.
+  </Accordion>
+  <Accordion title="How do I run ads for my Shopify store with Ryze?">
+    Connect Shopify and Meta Ads, then run **Launch my first campaign**. The agent reads your best sellers, prices and photos from Shopify and builds the campaign in your Meta account. See [How to increase Shopify sales with Ryze](/how-to/increase-shopify-sales) for what comes after ads.
+  </Accordion>
+  <Accordion title="What's a good low-budget ad strategy for ecommerce?">
+    One campaign, one ad set, a handful of best sellers and a daily budget you can hold for a couple of weeks. Then cut what doesn't sell and put the money into what does — **Find ads that spend and never sell** and [How to find which ads bring sales with Ryze](/how-to/find-ads-that-bring-sales) do exactly that.
+  </Accordion>
+  <Accordion title="How do I scale Meta ads once they work?">
+    Run **Scale my winning campaign** from Templates: it raises the budget safely and adds the creative variations scaling needs. More in [How to scale ad budget without raising CPA with Ryze](/how-to/scale-ad-budget-without-raising-cpa).
+  </Accordion>
+  <Accordion title="Can Ryze retarget people who added to cart?">
+    Yes. **Bring back cart abandoners** builds a Meta retargeting campaign for people who left in the last 3, 7 and 14 days, excludes recent buyers and writes three ads — as a draft for your approval. See [How to recover abandoned carts with Ryze](/how-to/recover-abandoned-carts).
+  </Accordion>
+  <Accordion title="Can I do this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and paste the same prompt there.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Create and refresh ad creatives" icon="image" href="/how-to/create-and-refresh-ad-creatives">
+    New images and angles before your ads get tired.
+  </Card>
+  <Card title="Video ads from product photos" icon="video" href="/how-to/video-ads-from-product-photos">
+    Turn the same products into short video ads.
+  </Card>
+  <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
+    Cut ads that spend without selling.
+  </Card>
+  <Card title="Improve ROAS" icon="chart-line" href="/how-to/improve-roas">
+    Get more revenue from the same budget.
+  </Card>
+</CardGroup>

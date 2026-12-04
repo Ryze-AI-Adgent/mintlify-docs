@@ -1,0 +1,148 @@
+---
+title: "How to make video ads from your product photos with Ryze"
+sidebarTitle: "Video ads from product photos"
+description: "Ryze writes hooks and scripts for your best sellers, then renders UGC-style video ads where an AI presenter holds your real product — and uploads them to Meta or TikTok after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Give Ryze clear photos of your products, run **Video ads from my product photos** and pick the hooks you like. Ryze then renders short UGC-style videos — an AI presenter holds your real product and says your lines to camera — and puts them in **Ads → Ad Creatives**, ready to launch on Meta or TikTok.
+
+<CardGroup cols={3}>
+  <Card title="1. Photos" icon="image">
+    Your real product shots in Media.
+  </Card>
+  <Card title="2. Scripts" icon="pen">
+    Three hooks per best seller.
+  </Card>
+  <Card title="3. Video" icon="clapperboard">
+    9:16 UGC ads, launched after you approve.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Best sellers, product pages and product photos | Recommended |
+| [Media library](/workspaces/media) | Your own clean product shots — the agent looks here first | Recommended |
+| [Meta Ads](/integrations/meta-ads) | Uploading the video as a Reels, Stories or feed ad | To launch on Meta |
+| [TikTok Ads](/integrations/ad-platforms#tiktok-ads) | Uploading the video as a TikTok ad | To launch on TikTok |
+
+## What kind of video Ryze makes
+
+Each video is a UGC-style talking ad: a phone-shot look, an AI person holding **your actual product** from your photo, speaking 2–4 short lines with a lip-synced voice. It's vertical 9:16, 5–12 seconds long (8 by default), sized for Reels, Stories and TikTok. You can direct every part of it: who is on screen, the room and light, the exact words, the tone and language.
+
+If you sell a service and have nothing to hold — a plumber, a cleaner, a clinic — the presenter stands at your real place or next to your van instead.
+
+## Steps
+
+<Steps>
+  <Step title="Put your best product photos in Media">
+    Open **Media** in the sidebar and click **Upload**. One clean, well-lit shot per product is enough — front-facing, with the label readable. If you skip this, the agent takes photos from your connected store or site and saves the ones it uses to **Media**, so the next run finds them.
+
+    Video works best on rigid, packaged products with one large, clear label: bottles, cans, jars, boxes, mugs, devices. Fabric with dense small print, or anything whose fine print must stay sharp while it moves, renders poorly — the agent will tell you instead of handing you a garbled label.
+  </Step>
+  <Step title="Run the template">
+    Open **AI Marketer → Templates**, click the **Online store** collection and pick the **Social** chip. On **Video ads from my product photos**, open the **Run** button and choose **Run once**.
+
+    <Frame caption="Templates → Online store → Social: the Run button opens Run once and Repeat">
+      <img src="/images/how-to/video-photos-store.png" alt="Online store templates, Social chip, Run menu open on Video ads from my product photos" />
+    </Frame>
+  </Step>
+  <Step title="Pick the hooks">
+    The agent picks your three best sellers and names them. For each one you get three hooks, a shot-by-shot sequence from the photos you already have, on-screen text and a caption. Nothing is rendered yet — the template asks for scripts first.
+
+    <Frame caption="Scripts in the AI Marketer panel: hooks, shots, on-screen text and caption">
+      <img src="/images/how-to/video-photos-scripts.png" alt="AI Marketer panel with three hooks, shots and a caption for a travel mug" />
+    </Frame>
+
+    Reply with the hook you want per product, and anything you'd like changed: "hook 1 for the travel mug, but shorter".
+  </Step>
+  <Step title="Render the video">
+    Tell the agent to make it, and add direction if you have it: who is on screen, where, the tone and language. One video is made per request unless you ask for several (up to 5 at a time). It takes up to five minutes — you don't have to wait in the chat; the agent keeps working on the ad copy meanwhile and shows the finished video right in the conversation.
+
+    <Frame caption="The finished UGC video in chat">
+      <img src="/images/how-to/video-photos-render.png" alt="Chat with a rendered 9:16 video of a person holding a travel mug, with play controls" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Make a UGC video ad for my best-selling product from its photo in Media. A woman in her 30s in a sunny kitchen, warm and casual, American English, about 8 seconds. Start with a hook about the problem it solves, not the product name." />
+  </Step>
+  <Step title="Find it in Ad Creatives">
+    Every video lands in **Ads → Ad Creatives** on its own. A card that is still rendering shows a shimmer; once ready, hover it to play and to **Download** the MP4. To change a finished video, ask for a new version in chat — videos are re-rendered, not edited.
+
+    <Frame caption="Ads → Ad Creatives: one video still rendering, two ready">
+      <img src="/images/how-to/video-photos-gallery.png" alt="Ad Creatives page with three vertical videos, one still rendering, next to two image creatives" />
+    </Frame>
+  </Step>
+  <Step title="Launch it on Meta or TikTok">
+    Ask the agent to upload the video you picked as a new ad — on Meta it fits Reels and Stories placements, on TikTok it goes in as a video ad. Set the approvals button in the message box to **Approve write & delete** first (it then shows **Writes**), so the chat stops with **Approve** / **Deny** before anything changes in your ad account. See [Tool approvals](/agent/chat#tool-approvals).
+
+    <RunInRyze label="Or ask in your own words" prompt="Upload the travel mug video we just made to Meta as a new ad in my prospecting ad set, with the primary text and headline you wrote. Keep it paused and show me the plan before you change anything." />
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **Rendering doesn't touch your ads.** Making videos only spends credits; uploading or launching them is a change in your ad account and waits for your click when the approvals button shows **Writes**. With **Skip**, the default, the agent acts on its own.
+- **Only finished videos launch.** The agent won't upload a video that is still rendering.
+- **Keep a fresh supply.** On the template card, open the **Run** button and pick **Every month** under **Repeat**: Ryze sets it up as a [scheduled task](/agent/schedules) and sends new scripts by email or Slack. You still choose which ones get rendered.
+
+## What you get
+
+- Three hooks, a shot list, on-screen text and a caption for each best seller
+- 9:16 UGC videos of 5–12 seconds with your real product, ready for Reels, Stories and TikTok
+- Every video saved in **Ads → Ad Creatives**, downloadable as MP4
+- Ads in Meta or TikTok only after you approve them
+
+Each video costs 10 credits — see [Credits](/agent/credits).
+
+## If it didn't work
+
+- **The label on the product looks wrong.** The photo was small, angled or busy, or the label has too much fine print. Upload a sharp, front-facing shot to **Media** and ask again.
+- **The agent says the render was rejected.** The brief or the photo tripped content moderation. Retrying the same brief fails the same way — make the brief clearly brand-safe or use another photo.
+- **The video isn't in Ad Creatives yet.** Rendering takes up to five minutes; the card shimmers until it's done.
+- **The agent changed an ad without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How long can video ads be on Meta?">
+    Meta accepts videos far longer than you need, but Reels and Stories are watched in seconds, so short wins there. Ryze renders 5 to 12 seconds (8 by default) — enough for a hook, the product in use and a closing beat.
+  </Accordion>
+  <Accordion title="What is an AI UGC ad?">
+    A video that looks like a customer filmed it on a phone, made without a creator: an AI presenter holds your product and talks about it in natural speech. In Ryze the product comes from your real photo, so it looks like what people will receive.
+  </Accordion>
+  <Accordion title="Can I write the script and choose the presenter myself?">
+    Yes. Give the exact lines, the age and look of the presenter, the room, the light, the tone and the language — the agent uses them as written. Never ask for a real, named person; the presenter is generated for each video.
+  </Accordion>
+  <Accordion title="How do I make video ads for TikTok?">
+    Make the video the same way — it's already 9:16 — then ask the agent to upload it to your connected TikTok Ads account. For scripts a real creator can film, run **Creator-style ads for TikTok** from the same **Social** chip.
+  </Accordion>
+  <Accordion title="Can I make videos from Claude or ChatGPT?">
+    No. Video renders run only inside the Ryze app. You can still read your ad results and plan through [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Create and refresh ad creatives" icon="wand-magic-sparkles" href="/how-to/create-and-refresh-ad-creatives">
+    Image creatives and catching tired ads.
+  </Card>
+  <Card title="Turn competitor ads into better creatives" icon="binoculars" href="/how-to/competitor-ads-into-better-creatives">
+    Angles competitors keep paying for, in your own version.
+  </Card>
+  <Card title="Find ads that bring sales" icon="chart-line" href="/how-to/find-ads-that-bring-sales">
+    Judge your new videos by purchases, not views.
+  </Card>
+  <Card title="AI Creatives" icon="image" href="/paid-ads/ai-creatives">
+    Everything about creatives, UGC videos and credits.
+  </Card>
+</CardGroup>
