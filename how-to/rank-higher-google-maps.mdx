@@ -1,0 +1,152 @@
+---
+title: "How to rank higher on Google Maps with Ryze"
+sidebarTitle: "Rank higher on Google Maps"
+description: "Connect your Google Business Profile, see where you rank on Google Maps from 49 spots around your business, find out why competitors win each spot and fix your listing and reviews after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Traffic Printer plan or the Local package · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect your Google Business Profile, pick up to 5 searches your customers type and Ryze checks your Google Maps position from 49 spots around your business. Click any spot to see who beats you there and why, then fix the gap — categories, description, photos, reviews — with AI. Nothing on your listing changes until you approve it.
+
+<CardGroup cols={3}>
+  <Card title="1. Scan" icon="map-location-dot">
+    Your rank from 49 spots on the map.
+  </Card>
+  <Card title="2. Compare" icon="scale-balanced">
+    Why the top 3 win each spot.
+  </Card>
+  <Card title="3. Fix" icon="circle-check">
+    Listing and reviews, after you approve.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Business Profile](/integrations/google-business-profile) | Your listing, reviews, posts and map position. The listing must be verified on Google | Yes |
+| [Google Ads](/integrations/google-ads) | Run a call campaign for nearby searches while your organic map position grows | Optional |
+| [CallRail](/integrations/callrail) | See which calls turned into booked jobs | Optional |
+
+Local SEO is part of the **Traffic Printer** plan or the **Local** package. Without either, the Local pages show **Unlock Local** — see [Channel packages](/plans/overview#channel-packages).
+
+## What decides who ranks in the local pack
+
+Google ranks map results on three things: how close the business is to the person searching, how well the listing matches the search, and how well-known the business is — mostly reviews and rating. You can't move your office, so the work is on the other two: the right categories, a description that names your services and city, photos, and a steady stream of reviews with replies. Ryze shows which of these you're missing compared with whoever beats you at each spot.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Business Profile">
+    Open **Integrations**, find **Google Business Profile** and click **Connect**. Sign in with the Google account that manages your listing, then pick the **Location** for this workspace and click **Save**. One connection is one location — connect again to add another. Details: [Local SEO](/seo/local-seo#connect-google-business-profile).
+  </Step>
+  <Step title="Pick the searches to track">
+    Open **Local → Map Rankings** in the sidebar. Ryze suggests searches; tick the ones your customers really type, use **Add your own** for anything missing, and click **Scan N keywords**. You can track **up to 5 keywords per location**. Each keyword is 49 Google Maps searches, 1 km apart around your pin — about a minute per keyword.
+
+    Pick searches with buying intent — "pottery store austin" beats "pottery".
+  </Step>
+  <Step title="Read the map">
+    Every dot is your position from that spot: green for 1–3 (the local pack), amber for 4–10, red for 11–20, and an empty circle when you're not in the first 20. The card on the left counts how many of the 49 spots you hold in each band. **Holds the top 3** lists the businesses that own the local pack most often — their pins sit on the map too.
+
+    <Frame caption="Local → Map Rankings: your position from 49 spots and who holds the top 3">
+      <img src="/images/how-to/maps-map.png" alt="Map Rankings with tracked keywords, a 7 by 7 grid of colored rank dots over a city map and the list of businesses that hold the top 3" />
+    </Frame>
+  </Step>
+  <Step title="Find out why a competitor wins a spot">
+    Click a red or amber dot. The panel shows the top 3 at that spot, your position, and **Why … wins here** — distance, reviews, rating, photos and whether they have a category you don't. **What moves you up** lists the fixes: **Fix with AI** for a missing category, **Open reviews** for review volume, **Upload** for photos. Click a name in **Holds the top 3** to compare yourself with that business across the whole map.
+
+    <Frame caption="A spot where you're #6: why the leader wins and what moves you up">
+      <img src="/images/how-to/maps-point.png" alt="Side panel for one map spot comparing your listing with the leader on distance, reviews, rating, photos and category, with three fixes" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Compare my Google Business Profile with the three businesses that hold the top 3 on my map. What do they have that I don't, and which two changes would move my weak areas most?" />
+  </Step>
+  <Step title="Fix your listing">
+    Open **Local → Listing → Business profile**. Click **Optimize with AI**: the agent compares your listing with the map leaders and suggests changes to categories, description and hours, each with a reason. It changes nothing until you say yes in the chat.
+
+    Or edit any field by hand and click **Save to Google**. Google may review a change before it shows.
+
+    <Frame caption="Listing → Business profile: proposed changes on top, your listing below">
+      <img src="/images/how-to/maps-profile.png" alt="Business profile tab with two proposed changes, the listing fields and the Categories editor" />
+    </Frame>
+  </Step>
+  <Step title="Answer every review">
+    Open **Local → Reviews** and switch to **Needs reply**. Each review is marked **No reply**, **Weak reply** or **Replied**. Select one and click **Write a better reply** — the agent drafts a reply that names your service and city and shows it before posting. Then click **Reply on Google**, or **Replace on Google** if a reply already exists. Google keeps one reply per review.
+  </Step>
+  <Step title="Put it on autopilot">
+    Open **Local → Listing → Automations** and click **Set up with AI** on the jobs you want:
+
+    - **Reply to new reviews** — every morning. Replies to 4- and 5-star reviews go out on their own; lower ratings come to you as drafts.
+    - **Weekly post** — a new post with an image every week, published automatically.
+    - **Weekly report** — calls, website clicks, directions, new reviews and map rankings every Monday, with three next steps.
+    - **Holiday hours** — monthly; proposes hours for upcoming holidays for your approval.
+
+    <Frame caption="Listing → Automations: two jobs running, two ready to set up">
+      <img src="/images/how-to/maps-automations.png" alt="Automations tab with Reply to new reviews and Weekly report active and Weekly post and Holiday hours ready to set up" />
+    </Frame>
+
+    To get a map check with competitors by email, open **AI Marketer → Templates**, pick the **Local** chip and click **Every week** on **Check my rankings on the map**. The map itself rescans with your keyword refresh when **Auto-refresh** is set to **Weekly** or **Monthly** on [Keywords & Prompts](/seo/keywords).
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Once a week the agent also reviews your map, listing and reviews on its own. What it finds — a category the leaders share and you lack, reviews with no reply, a thin description — arrives as a card under **Proposed changes** on the **Business profile** tab. A dot on the tab means one is waiting. Click **Approve** or **Reject**; nothing is applied before that. See [Inbox and approvals](/agent/approvals).
+
+Two automations publish without asking — review replies to 4- and 5-star reviews and the weekly post. If you want to see everything first, don't turn them on, or ask the agent in chat to draft only.
+
+## What you get
+
+- A map of where you show up, spot by spot, for the searches that bring customers
+- The exact reasons a competitor beats you at each spot, with a fix button next to each
+- A listing, reviews and posts that improve every week
+
+## If it didn't work
+
+- **The map is empty.** The listing isn't verified on Google or isn't on Google Maps yet, so it can't be scanned. Verify it in Google Business Profile, then reconnect it in Ryze.
+- **Rescan map does nothing.** Each keyword is scanned at most once a day. Adding a new keyword always scans it right away.
+- **No proposals under Proposed changes.** The weekly review found nothing worth changing yet. Click **Optimize with AI** to ask for suggestions now.
+- **Google refused an edit.** The profile may be under review or the field locked by Google. Try the same edit in Google Business Profile; the full list of messages is in [Local SEO](/seo/local-seo#if-something-goes-wrong).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What are the local pack ranking factors on Google Business Profile?">
+    Distance from the searcher, how well your listing matches the search (categories, description, services) and prominence (reviews, rating, photos). Ryze compares you with the winner on each of these at every spot on the map.
+  </Accordion>
+  <Accordion title="What is a local rank tracker grid?">
+    A grid of points around your business where the same search is run as if someone stood there. Ryze uses 7×7 points, 1 km apart, 20 results deep.
+  </Accordion>
+  <Accordion title="How do I optimize my Google Business Profile?">
+    Match the primary and additional categories the map leaders use, write a description that names your services and city, add real photos of your place and team, keep hours current and reply to every review. **Optimize with AI** checks all of this against the leaders on your map.
+  </Accordion>
+  <Accordion title="Will Ryze change my listing on its own?">
+    Not the listing itself — **Optimize with AI** and the weekly proposals wait for your yes. Only the automations you turn on act by themselves: replies to 4- and 5-star reviews and the weekly post.
+  </Accordion>
+  <Accordion title="Can I track more than one location?">
+    Yes. Connect Google Business Profile once per location; a **Location** switcher appears at the top of the Local pages. Keywords, map, reviews and profile are kept per location.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Local SEO" icon="location-dot" href="/seo/local-seo">
+    Every screen of Map Rankings, Reviews and Listing in detail.
+  </Card>
+  <Card title="Get more leads" icon="phone" href="/how-to/get-more-leads">
+    Turn map visibility into calls and form fills.
+  </Card>
+  <Card title="Launch a Google Search campaign" icon="magnifying-glass" href="/how-to/launch-google-search-campaign">
+    Win nearby searches with ads while your map rank grows.
+  </Card>
+  <Card title="Get a weekly marketing report" icon="chart-line" href="/how-to/weekly-marketing-report">
+    All channels in one email.
+  </Card>
+</CardGroup>

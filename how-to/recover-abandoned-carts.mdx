@@ -1,0 +1,133 @@
+---
+title: "How to recover abandoned carts with Ryze"
+sidebarTitle: "Recover abandoned carts"
+description: "Connect Klaviyo and Meta Ads and Ryze writes your abandoned cart and browse abandonment emails, builds the flows as drafts and sets up retargeting for shoppers who left — nothing goes live until you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan (the retargeting step needs Paid Ads, Agency or Shopify CRO) · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Most shoppers who add to cart don't buy on the first visit, and they are the cheapest sales you'll ever win back. Connect Klaviyo and run **Set up abandoned cart and browse flows**: Ryze checks what you already have, writes the missing emails in your brand voice and builds the flows in Klaviyo as drafts. Then run **Bring back cart abandoners** to reach the same people with Meta ads.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Klaviyo, Shopify and Meta Ads.
+  </Card>
+  <Card title="2. Build" icon="envelope">
+    Cart and browse flows as drafts.
+  </Card>
+  <Card title="3. Approve" icon="circle-check">
+    Switch on what you agree with.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Klaviyo](/integrations/klaviyo) | Reads your flows and their results, builds new flows as drafts | Yes, for the emails |
+| [Shopify](/integrations/shopify) | Products, prices and orders the emails are written from | Recommended |
+| [Meta Ads](/integrations/meta-ads) | Retargeting campaign for people who viewed or carted and didn't buy | For the ads step |
+
+Use a **Full Access** Klaviyo key — a read-only key lets Ryze check your flows but not build them. On [Mailchimp](/integrations/mailchimp) or [Omnisend](/integrations/omnisend), Ryze reads your automations and their results and writes the emails, but you set up the automation in your email tool yourself.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Klaviyo">
+    Open **Integrations**, click **Connect** on the Klaviyo card and paste a private API key that starts with `pk_`. The card shows **Connected**. Connect Shopify and Meta Ads the same way if they aren't yet. Step-by-step: [Connect Klaviyo](/integrations/klaviyo).
+  </Step>
+  <Step title="Open the email templates for your store">
+    Open **AI Marketer → Templates**. On the banner **Sell more, spend less on ads**, click **Explore 27 tasks**, then pick the **Website** chip. Two cards matter here:
+
+    - **Set up abandoned cart and browse flows** — the flows that bring back people who almost bought.
+    - **Turn on the emails that pay** (under **What matters most**) — a wider check of welcome, abandoned cart, browse abandonment, after-purchase and win-back flows.
+
+    On **Set up abandoned cart and browse flows**, click the arrow next to **Run** and choose **Run once**.
+
+    <Frame caption="Online store → Website: the Run menu on Set up abandoned cart and browse flows">
+      <img src="/images/how-to/carts-store-web.png" alt="Online store templates with the Website chip selected and the Run once menu open on Set up abandoned cart and browse flows" />
+    </Frame>
+  </Step>
+  <Step title="Review the flows Ryze builds">
+    The agent opens in a side panel. It first reads what already runs in Klaviyo and how it performs, then writes each email: when it sends, the subject line, the body and the point where an offer appears. Both flows are built in Klaviyo as drafts, and nothing is switched on until you say so.
+
+    <Frame caption="The agent reports the current flow, then builds the abandoned cart and browse flows as drafts">
+      <img src="/images/how-to/carts-panel-flows.png" alt="Agent panel with the existing Klaviyo abandoned cart flow, a three-email draft with timing, subjects and offers, and a browse abandonment draft" />
+    </Frame>
+
+    Ask for changes in the same panel — a different offer, a shorter delay, one email fewer. When you're happy, tell the agent to switch the flows on, or open them in Klaviyo and do it there.
+
+    <RunInRyze label="Or ask in your own words" prompt="Check my abandoned cart flow in Klaviyo: how many emails, when they send and how much they made in the last 30 days. Write a better version in my brand voice and build it as a draft." />
+  </Step>
+  <Step title="Retarget shoppers you can't email">
+    Emails only reach shoppers who left an email address. For everyone else, go back to the Online store templates, pick the **Ads** chip and run **Bring back cart abandoners**. Ryze checks the audiences are large enough, sets 3, 7 and 14-day windows, excludes recent buyers, writes three ads — a reminder, social proof and an offer — and recommends a budget from your traffic. The campaign is built in Meta as a draft for your approval.
+
+    <Frame caption="Bring back cart abandoners: audiences, ads and budget, built paused">
+      <img src="/images/how-to/carts-panel-retarget.png" alt="Agent panel with three retargeting audiences, their sizes and daily budgets, three ads and a paused campaign" />
+    </Frame>
+
+    <RunInRyze label="Prompt" prompt="Build a Meta retargeting campaign for people who viewed products or added to cart and did not buy. Set 3, 7 and 14-day windows, exclude recent buyers, write a reminder, a social proof and an offer ad, and build it as a draft for my approval." />
+  </Step>
+  <Step title="Fix why they leave">
+    Recovery emails win back some of the carts; fewer abandoned carts wins more. Run **Fix what happens after the click** from **What matters most**: the funnel from product page to cart to checkout for the last 30 days, split by device and paid versus organic, with one change per step ranked by the revenue it should recover. Ongoing fixes live in **Website → Conversions** — see [Checkout friction](/cro/checkout-friction).
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+The templates in this guide build drafts and wait for you. In chat, the approvals button in the message box decides what the agent may do on its own: **Skip** lets it act, **Writes** asks before every change. With Klaviyo, choose **Approve write & delete** if you want to confirm each flow before it's created. See [Tool approvals](/agent/chat#tool-approvals).
+
+Once the flows are live, keep an eye on them with a [scheduled task](/agent/schedules). Ask in chat, and the result arrives by email or Slack:
+
+<RunInRyze label="Prompt" prompt="Create a scheduled task every Monday: check my abandoned cart and browse abandonment flows in Klaviyo for the last 7 days — recipients, click rate, orders and revenue — against the week before, and tell me if anything dropped." />
+
+## What you get
+
+- An abandoned cart flow and a browse abandonment flow in Klaviyo, written for your store, with timing and offers you approved
+- A Meta retargeting campaign for shoppers who left without an email address, built paused
+- One change per funnel step to stop carts being abandoned in the first place
+- A weekly check that flags a flow that stopped earning
+
+## If it didn't work
+
+- **The agent says it can't create flows.** The Klaviyo key is read-only. Create a **Full Access** key and reconnect Klaviyo.
+- **The flows never send.** A Klaviyo abandoned cart flow is triggered by checkout events your store sends to Klaviyo. Make sure your store is connected to Klaviyo inside Klaviyo, and that the flow is switched on rather than left as a draft.
+- **The retargeting audiences are too small.** The ads step needs enough visitors and add-to-cart events from your Meta pixel. Check them first: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+- **You use Mailchimp or Omnisend.** Ryze writes the emails and reads results, but the automation itself is set up in your email tool.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do abandoned cart emails work?">
+    When a shopper starts checkout and leaves, your store sends that event to your email tool. The abandoned cart flow waits a set time and emails them the products they left, then stops as soon as they order. Ryze writes the emails and builds the flow in Klaviyo; Klaviyo sends them.
+  </Accordion>
+  <Accordion title="How long should I wait before sending an abandoned cart email?">
+    A common setup is a first reminder within a few hours, a second a day later and a third about two days in, with the offer saved for the last one. Ryze proposes timing for your store and you can change it before anything goes live.
+  </Accordion>
+  <Accordion title="What's the difference between abandoned cart and browse abandonment?">
+    Abandoned cart reaches people who added to cart or started checkout. Browse abandonment reaches people who only looked at products. **Set up abandoned cart and browse flows** builds both.
+  </Accordion>
+  <Accordion title="How does Mailchimp abandoned cart work with Ryze?">
+    Connect [Mailchimp](/integrations/mailchimp) and Ryze reads your automations and their results and writes the emails. Building flows as drafts works with Klaviyo; in Mailchimp you set the automation up yourself.
+  </Accordion>
+  <Accordion title="Will Ryze send emails to my customers without asking?">
+    Not from these templates — they build drafts and wait for you. In chat, set the approvals button to **Approve write & delete** if you want to confirm every change.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Increase Shopify sales" icon="cart-shopping" href="/how-to/increase-shopify-sales">
+    Funnel fixes, product pages, emails and your next sale.
+  </Card>
+  <Card title="Check your conversion tracking" icon="bullseye" href="/how-to/check-conversion-tracking">
+    Make sure every purchase and add to cart is counted.
+  </Card>
+</CardGroup>

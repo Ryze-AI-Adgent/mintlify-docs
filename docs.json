@@ -336,6 +336,7 @@
             "group": "Paid ads",
             "pages": [
               "how-to/stop-wasting-ad-spend",
+              "how-to/first-sales-from-meta-ads",
               "how-to/find-ads-that-bring-sales",
               "how-to/launch-google-search-campaign",
               "how-to/create-and-refresh-ad-creatives",
@@ -344,7 +345,9 @@
               "how-to/improve-roas",
               "how-to/clean-up-negative-keywords",
               "how-to/write-ad-copy",
-              "how-to/competitor-ads-into-better-creatives"
+              "how-to/competitor-ads-into-better-creatives",
+              "how-to/video-ads-from-product-photos",
+              "how-to/run-microsoft-bing-ads"
             ]
           },
           {
@@ -368,7 +371,14 @@
             "group": "Store growth and leads",
             "pages": [
               "how-to/increase-shopify-sales",
+              "how-to/recover-abandoned-carts",
               "how-to/get-more-leads"
+            ]
+          },
+          {
+            "group": "Local",
+            "pages": [
+              "how-to/rank-higher-google-maps"
             ]
           },
           {
