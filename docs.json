@@ -53,6 +53,7 @@
               "claude/connect",
               "chatgpt/connect",
               "grok/connect",
+              "muse/connect",
               "claude/permissions",
               "claude/faq",
               "agent-api"
