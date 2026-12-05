@@ -1,0 +1,143 @@
+---
+title: "How to see real profit per product after ad spend with Ryze"
+sidebarTitle: "Profit per product after ads"
+description: "Connect Shopify and your ad accounts, and Ryze works out profit and break-even ROAS for every product after product cost, shipping, discounts, refunds and ad spend — then shows which products are scaled at a loss."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads, Agency or Shopify CRO plan · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Meta and Google see revenue, not your product cost, shipping, discounts or refunds — so a product can show 3× ROAS and still lose money on every sale. Connect Shopify and your ad accounts, run **My real profit after ads** for profit and break-even ROAS per product, then **Find my most and least profitable products** to see where your ad money goes.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Shopify, Meta Ads, Google Ads.
+  </Card>
+  <Card title="2. Profit per product" icon="calculator">
+    Break-even ROAS for each one.
+  </Card>
+  <Card title="3. Move the money" icon="arrow-right-arrow-left">
+    Away from products that lose it.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Shopify](/integrations/shopify) | Orders, product costs, shipping, discounts and refunds | Yes |
+| [Meta Ads](/integrations/meta-ads) | Spend per campaign and ad | Yes, if you run Meta |
+| [Google Ads](/integrations/google-ads) | Spend per campaign | Yes, if you run Google |
+
+Product costs make the numbers exact. In Shopify, each product variant has a **Cost per item** field. Where it's empty, Ryze assumes a typical cost share for your category and tells you so in one line — useful for a first look, but fill the costs in for your best sellers.
+
+## Steps
+
+<Steps>
+  <Step title="Connect your store and ad accounts">
+    Open **Integrations** in the sidebar and connect **Shopify**, then **Meta Ads** and **Google Ads** under **Advertising**. If you have several ad accounts, the templates use the one with the most activity in the last 30 days and name it — see [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Run My real profit after ads">
+    Open **AI Marketer → Templates** and click **Explore 27 tasks** on the **Online store** banner. **My real profit after ads** is the first card under **What matters most**. Its main button repeats the task **Every month**; for a first look, click the arrow next to it and choose **Run once**.
+
+    <Frame caption="Online store → What matters most: the main button repeats the task, Run once is in its menu">
+      <img src="/images/how-to/profit-store.png" alt="Online store templates page with the Run once menu open on My real profit after ads" />
+    </Frame>
+  </Step>
+  <Step title="Read profit and break-even ROAS per product">
+    The task opens in the AI Marketer panel. It pulls the last 30 days of orders, discounts, refunds and shipping from Shopify and the spend from your ad accounts, then gives you per product:
+
+    - **Real ROAS** — revenue from the store against ad spend, not what the platform claims
+    - **Break-even ROAS** — 1 divided by the product's margin after cost, shipping, discounts and refunds
+    - **Profit after ads** — what's left once ad spend is paid
+
+    Products being scaled while below break-even are marked, so you see the ones that look fine in Ads Manager and lose money in reality.
+
+    <Frame caption="Profit and break-even ROAS per product, with the products scaled at a loss marked">
+      <img src="/images/how-to/profit-profit.png" alt="AI Marketer panel with a table of products, ad spend, real ROAS, break-even ROAS and profit" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Which of my products have a real ROAS below their break-even ROAS over the last 30 days, after product cost, shipping, discounts and refunds? How much did each one lose after ad spend?" />
+  </Step>
+  <Step title="Rank products by real margin">
+    Back on the **Online store** page, pick the **Website** chip and run **Find my most and least profitable products** the same way. It looks at the last 90 days and lists the ten most and ten least profitable products, how much ad spend goes to each group, and which products to push and which to stop advertising.
+
+    <Frame caption="Online store → Website: margin per product and where the ad money goes">
+      <img src="/images/how-to/profit-margin.png" alt="AI Marketer panel with the most and least profitable products and recommendations next to the Website templates" />
+    </Frame>
+  </Step>
+  <Step title="Move the budget">
+    Reply in the same chat to act on the result — cut the budget for products below break-even and give it to the ones with room, or exclude a losing product from a campaign. The agent shows the changes before it makes them when the approvals button in the message box is on **Writes** (**Approve write & delete**). See [Tool approvals](/agent/chat#tool-approvals).
+
+    <RunInRyze label="Or ask in your own words" prompt="Prepare budget changes for my approval: lower spend on the products below their break-even ROAS and move it to the products that make the most profit after ads. Show me each change before you make it." />
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+Both templates only read your data — nothing changes in your store or ad accounts until you ask for a change in chat and approve it. Every applied change has **Revert** in [Inbox and approvals](/agent/approvals).
+
+To keep an eye on profit every month, click the main button on each card instead of **Run once**: both templates repeat **Every month**. Ryze sets each one up as a [scheduled task](/agent/schedules) and sends the result by email or Slack. The card then shows **Active** and a **Manage** button, where you can run it now, change the schedule or pause it.
+
+<Frame caption="A scheduled template shows Active and Manage">
+  <img src="/images/how-to/profit-active.png" alt="My real profit after ads card marked Active with a Manage button" />
+</Frame>
+
+For a weekly view, schedule **Weekly store report** from the **Website** chip on Templates: when ad spend is connected, it adds profit after ads to your weekly sales numbers.
+
+## What you get
+
+- Profit after ads and break-even ROAS for every product, not one blended number for the account
+- The products that are being scaled at a loss, before you raise their budget again
+- Margin per product over 90 days and how your ad spend splits between winners and losers
+- A monthly check that catches a product slipping below break-even
+
+## If it didn't work
+
+- **"Assumed a typical cost share" for most products.** Your store has no **Cost per item** for them. Fill it in Shopify for your top sellers, or give the costs in chat, and run the task again.
+- **Only about 60 days of orders.** Shopify shows older orders only when your custom app has the `read_all_orders` scope. The agent says when the window is cut short. See [Shopify custom app](/integrations/shopify-custom-app).
+- **Ad spend doesn't line up with products.** The ad platforms report spend per campaign and ad, so a campaign that promotes the whole catalogue can't be tied to one product exactly. Ask the agent how it split that spend, and check that purchases are tracked: [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I calculate profitable ROAS?">
+    Start from break-even ROAS: 1 divided by your margin after product cost, shipping, discounts and refunds. With a 40% margin it's 2.5×; anything above it is profitable. Because margins differ by product, **My real profit after ads** calculates it per product from your store's orders. For the account-wide view, see [How to improve ROAS with Ryze](/how-to/improve-roas).
+  </Accordion>
+  <Accordion title="How do I calculate marginal ROAS?">
+    Marginal ROAS is the extra revenue divided by the extra spend between two budget levels. Your average ROAS can stay at 4× while the last dollars you added bring back only 1.5×. Ask the agent to compare two periods with different spend for a campaign and it works it out.
+
+    <RunInRyze label="Ask in Ryze" prompt="Calculate the marginal ROAS of my top 3 campaigns: compare the extra revenue with the extra spend between the last 30 days and the 30 days before, and tell me where the last dollars stopped paying back." />
+  </Accordion>
+  <Accordion title="Why is my store's ROAS lower than what Meta shows?">
+    Meta counts purchases from people who only saw an ad, keeps refunded orders in its numbers, and claims the same order as Google when a buyer clicked both. Ryze uses your store's orders, so its real ROAS is usually lower. **Real return on all my ad spend** in the **Ads** chip shows the gap week by week.
+  </Accordion>
+  <Accordion title="Does Ryze change my prices or campaigns?">
+    No. Both templates only report. Budget changes happen only when you ask in chat, and with the approvals button on **Writes** you approve each one first.
+  </Accordion>
+  <Accordion title="Do I need product costs in Shopify?">
+    Not to start: without them Ryze assumes a typical cost share for your category and says so. For decisions about which products to stop advertising, add **Cost per item** at least for your best sellers.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Improve ROAS" icon="chart-line" href="/how-to/improve-roas">
+    Raise ROAS above your break-even, campaign by campaign.
+  </Card>
+  <Card title="Find ads that bring sales" icon="bullseye" href="/how-to/find-ads-that-bring-sales">
+    Rank your ads by purchases, not clicks.
+  </Card>
+  <Card title="Scale ad budget without raising CPA" icon="arrow-trend-up" href="/how-to/scale-ad-budget-without-raising-cpa">
+    Add money only where it still pays back.
+  </Card>
+  <Card title="Stop wasting ad spend" icon="broom" href="/how-to/stop-wasting-ad-spend">
+    Cut search terms and ads that spend without selling.
+  </Card>
+</CardGroup>
