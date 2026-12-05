@@ -1,0 +1,154 @@
+---
+title: "How to keep your Google Business Profile active with Ryze"
+sidebarTitle: "Keep your Google profile active"
+description: "Connect your Google Business Profile and Ryze posts every week, adds fresh photos, sets holiday hours and keeps your listing up to date — from one place, after you approve."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Traffic Printer plan or the Local package · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect your Google Business Profile, run **Keep my Google listing alive** once to see what's stale, then turn on two automations: **Weekly post** and **Holiday hours**. Ryze writes a post with an image every week, proposes holiday hours each month, and lets you add photos and edit the listing without opening Google.
+
+<CardGroup cols={3}>
+  <Card title="1. Check" icon="magnifying-glass">
+    Last post, photos, holiday hours.
+  </Card>
+  <Card title="2. Post weekly" icon="image">
+    A new post with an image every week.
+  </Card>
+  <Card title="3. Stay current" icon="calendar-check">
+    Photos and holiday hours, after you approve.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Business Profile](/integrations/google-business-profile) | Your listing, posts, photos, hours and performance. The listing must be verified on Google | Yes |
+
+Local SEO is part of the **Traffic Printer** plan or the **Local** package. Without either, the Local pages show **Unlock Local** — see [Channel packages](/plans/overview#channel-packages).
+
+## How often should you post on Google Business Profile?
+
+Once a week. A post shows on your profile in Google Search and Maps for about a week, so a weekly rhythm means there's always a fresh one when someone finds you. An active profile — new posts, recent photos, correct hours — also tells customers you're open and worth the visit.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Google Business Profile">
+    Open **Integrations**, find **Google Business Profile** and click **Connect**. Sign in with the Google account that manages your listing — tick every permission on Google's consent screen — then pick the **Location** for this workspace and click **Save**. One connection is one location. Details: [Local SEO](/seo/local-seo#connect-google-business-profile).
+  </Step>
+  <Step title="See what's gone stale">
+    Open **AI Marketer → Templates** and open the **Local business** collection from the banner at the top. Under **What matters most**, click **Run** on **Keep my Google listing alive**.
+
+    The agent checks when you last posted, how fresh your photos are and whether holiday hours are set for the next six weeks. Then it proposes a plan — a weekly post, the photos to add this month and the special hours to set — and sets up only the parts you approve.
+
+    <Frame caption="Templates → Local business: Keep my Google listing alive, with the agent's plan">
+      <img src="/images/how-to/gbp-plan.png" alt="Local business templates page with the Keep my Google listing alive card and the agent panel showing the last post date, photo age, missing holiday hours and a proposed routine" />
+    </Frame>
+  </Step>
+  <Step title="Turn on the weekly post">
+    Open **Local → Listing → Automations** and click **Set up with AI** on **Weekly post**. Ryze creates a schedule that runs every Tuesday morning. Each run reads your listing and your last 10 posts, picks a service, result or seasonal topic the last four didn't cover, writes one post in the same voice and creates a new image that doesn't repeat your recent ones. It adds a **Learn more** button to your website if the listing has one.
+
+    The weekly post publishes on its own. If you'd rather see each post first, skip this automation and use **Write a post with AI** in the next step instead.
+
+    <Frame caption="Listing → Automations: Weekly post and Holiday hours running">
+      <img src="/images/how-to/gbp-automations.png" alt="Automations tab with Weekly post and Holiday hours switched on with their schedules, and Reply to new reviews and Weekly report ready to set up" />
+    </Frame>
+
+    Change the day or time with **Open schedule** on the card, or pause it with the switch.
+  </Step>
+  <Step title="Write or rewrite a post yourself">
+    Open **Local → Listing → Posts**. You see every post on your profile — the ones Ryze published and the ones added straight on Google — with a preview of how each looks on Google.
+
+    Click **Write a post with AI**: the agent reads your listing, reviews and past posts, drafts one post about a service or a result customers praise and shows it to you. It publishes only after you confirm. On any post, **Rewrite with AI** drafts a clearer version and replaces the old post after you confirm. The trash icon removes a post from Google — that can't be undone.
+
+    <Frame caption="Listing → Posts: your posts on the left, how the selected one looks on Google on the right">
+      <img src="/images/how-to/gbp-posts.png" alt="Posts tab with a list of weekly posts and a preview of a holiday gift box post with Rewrite with AI" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Write a Google Business Profile post about our holiday gift boxes with a Shop button to our website. Show me the draft first, then schedule it for Monday at 9 AM." />
+
+    In chat the agent can also publish an **event** or **offer** post, add a button such as **Book**, **Order**, **Shop**, **Sign up**, **Call** or **Learn more**, and schedule a post for a later date.
+  </Step>
+  <Step title="Add fresh photos">
+    Open **Local → Listing → Business profile** and click **Photos**. Choose where the photo goes in **Shows as** — **Listing photo**, **Cover photo** or **Logo** — click **Add photos** and pick up to 10 images. Google takes JPEG or PNG between 10 KB and 5 MB, at least 250×250 px, and reviews each photo before it shows.
+
+    <Frame caption="Business profile → Photos">
+      <img src="/images/how-to/gbp-photos.png" alt="Business profile tab with the Photos field selected, the Shows as menu set to Listing photo, the Add photos button and a grid of listing photos" />
+    </Frame>
+
+    Real photos work best: the storefront, the inside, products and your team at work.
+  </Step>
+  <Step title="Keep hours and details current">
+    On **Automations**, click **Set up with AI** on **Holiday hours**. On the 1st of every month the agent checks the public holidays in your country over the next six weeks that don't have special hours yet and proposes them — closed by default. Nothing reaches Google until you approve.
+
+    Regular hours, description, categories, website and phone are on the **Business profile** tab: edit a field and click **Save to Google**. **Optimize with AI** compares your listing with the businesses that top your map and suggests changes, each with a reason.
+
+    <RunInRyze label="Or ask in your own words" prompt="Set special hours on my Google Business Profile: closed on Dec 25 and Jan 1, open 10 AM to 3 PM on Dec 24. Show me the change before you save it." />
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- **Weekly post** publishes on its own every week. Pause it with the switch on the card if you want to review posts first.
+- **Holiday hours** never changes your listing by itself — it files a proposal that waits for your approval. See [Inbox and approvals](/agent/approvals).
+- **Write a post with AI**, **Rewrite with AI** and **Optimize with AI** always show you the draft and wait for your yes.
+- All automations live in **Schedules** too — **All schedules** on the Automations tab opens them. See [Scheduled tasks](/agent/schedules).
+
+## What you get
+
+- A new post with an image on your profile every week, in your voice, without repeating topics
+- Holiday hours proposed before every holiday, so nobody drives to a closed door
+- Photos, hours and listing details you can update from Ryze in a minute
+
+## If it didn't work
+
+- **"The Google Business Profile sign-in has expired."** Reconnect Google Business Profile in **Integrations**.
+- **A post doesn't show on Google.** New posts can take 24–48 hours to appear. Open it with the arrow on the post preview to check its status on Google.
+- **Google did not accept the photo.** Use a JPEG or PNG between 10 KB and 5 MB and at least 250×250 px.
+- **Google refused an edit.** The profile may be under review, or Google changed the field itself recently. Try the same edit in Google Business Profile; the full list of messages is in [Local SEO](/seo/local-seo#if-something-goes-wrong).
+- **No reviews, posts or performance.** The location isn't verified on Google yet. Verify it, then reconnect.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I automate Google Business Profile posts?">
+    Yes. **Weekly post** on **Local → Listing → Automations** publishes a new post with an image every week. To approve each post before it goes out, use **Write a post with AI** instead, or ask the agent in chat to draft and schedule posts for your approval.
+  </Accordion>
+  <Accordion title="How do I create a post on Google Business Profile?">
+    Open **Local → Listing → Posts** and click **Write a post with AI**, or ask in chat. A post can be up to 1,500 characters with one image, and can be a regular update, an event or an offer with a button.
+  </Accordion>
+  <Accordion title="Does Ryze use the Google Business Profile API to create posts?">
+    You don't need your own API access. Ryze publishes posts, photos and listing changes to your profile through the connection you set up in **Integrations**.
+  </Accordion>
+  <Accordion title="What photos should I add to my Google Business Profile?">
+    Recent, real photos: the outside so people recognize the place, the inside, your products or work, and your team. Set one as **Cover photo** and your logo as **Logo**; add the rest as **Listing photo**, a few every month.
+  </Accordion>
+  <Accordion title="How do I edit or update my Google Business Profile from Ryze?">
+    **Local → Listing → Business profile** holds categories, description, hours, photos, website and phone. Edit a field and click **Save to Google**. Google may review a change before it shows.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Rank higher on Google Maps" icon="map-location-dot" href="/how-to/rank-higher-google-maps">
+    See where you rank from 49 spots and why competitors win.
+  </Card>
+  <Card title="Get more leads" icon="phone" href="/how-to/get-more-leads">
+    Turn profile views into calls and form fills.
+  </Card>
+  <Card title="Local SEO" icon="location-dot" href="/seo/local-seo">
+    Every screen of Map Rankings, Reviews and Listing.
+  </Card>
+  <Card title="Plan a month of social posts" icon="calendar" href="/how-to/plan-month-of-social-posts">
+    The same rhythm for Instagram and Facebook.
+  </Card>
+</CardGroup>

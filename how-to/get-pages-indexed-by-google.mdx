@@ -1,0 +1,137 @@
+---
+title: "How to get your pages indexed by Google with Ryze"
+sidebarTitle: "Get pages indexed by Google"
+description: "Connect Search Console and Ryze finds which pages Google hasn't indexed and why, resubmits your sitemaps after you approve, and submits the sitemap for every new article it publishes."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · any Ryze plan (automatic sitemap submission for new articles comes with SEO Starter or Traffic Printer) · about 10 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Search Console, run the **Indexation audit** template and Ryze tells you which pages Google hasn't indexed, the reason Google gives for each, and whether the cause is one page or your whole template. It resubmits or cleans up sitemaps when you approve, and after every article it publishes it submits the sitemap that lists it. A page that isn't indexed can't rank, so this is worth checking before any other SEO work.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Google Search Console.
+  </Card>
+  <Card title="2. Audit" icon="magnifying-glass">
+    Indexation audit, then fix the causes.
+  </Card>
+  <Card title="3. Resubmit" icon="rotate">
+    Sitemaps, after you approve.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Search Console](/integrations/google-search-console) | Sitemaps, index status of single pages (URL Inspection) and search data | Yes |
+| [Shopify](/integrations/shopify), [WordPress](/integrations/wordpress), [Webflow](/integrations/webflow) or another CMS | Where articles are published and on-page fixes are made | To publish and fix pages |
+
+To let Ryze submit sitemaps, the Google login you connect needs **Owner** or **Full** permission on the Search Console property. A Restricted user can connect and read, but submission fails.
+
+## Steps
+
+<Steps>
+  <Step title="Connect Search Console">
+    Open **Integrations**, pick the **Analytics** filter and click **Connect** on **Google Search Console**. Sign in to Google, keep every requested permission checked, then check the **Site** Ryze pre-selected and click **Save**. Details are in [Connect Google Search Console](/integrations/google-search-console).
+  </Step>
+  <Step title="Run the Indexation audit">
+    Open **AI Marketer → Templates**, pick the **SEO** chip and type `index` in the search. On **Indexation audit**, click the arrow on **Every month** and choose **Run once**.
+
+    <Frame caption="Templates → SEO: the main button repeats the audit every month, Run once is in its menu">
+      <img src="/images/how-to/indexing-template.png" alt="Templates page with the SEO chip, search index and the Indexation audit card with the Run once menu open" />
+    </Frame>
+
+    The agent reads your sitemaps in Search Console (submitted and indexed counts, errors, pending), cross-checks search data for pages that get impressions but show indexing problems and important pages with none, and inspects the top 5 suspects one by one.
+  </Step>
+  <Step title="Read what Google says about each page">
+    For every suspect you get Google's own verdict, such as **Crawled – currently not indexed**, **Discovered – currently not indexed**, a `noindex` exclusion or a canonical Google picked instead of yours, plus the next step. The agent also tells you which reasons repeat across many pages, which points to a template or crawl problem rather than one bad page.
+
+    <Frame caption="Indexation audit result: sitemaps, the top 5 suspects and a systemic cause">
+      <img src="/images/how-to/indexing-audit.png" alt="AI Marketer panel with sitemap counts, five pages with Google's index status and the next step for each" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Is acme-store.com/products/trail-runner-gtx indexed by Google? Inspect it in Search Console, tell me when Google last crawled it, which canonical it uses and what to fix if it isn't indexed." />
+  </Step>
+  <Step title="Fix the causes">
+    What to do depends on the reason:
+
+    - **Excluded by noindex or blocked by robots.txt:** remove the rule. In WordPress that is often **Settings → Reading → "Discourage search engines"**. Technical Audit flags **robots.txt blocks Google** for the whole site.
+    - **Canonical problems, broken pages, pages missing from the sitemap:** Technical Audit lists them as **Canonical points to broken page**, **4XX error page** and **Indexable page not in sitemap**, with a **Fix** button. See [How to fix technical SEO errors with Ryze](/how-to/fix-technical-seo-errors).
+    - **Discovered or crawled but not indexed:** usually thin pages or pages nothing links to. Ask the agent to add internal links from your product and collection pages, or to improve the content.
+    - **A single important page:** open it in Search Console and click **Request indexing** yourself. Google doesn't let tools press that button for ordinary pages, so the agent tells you which ones are worth it.
+  </Step>
+  <Step title="Resubmit or clean up sitemaps">
+    Ask the agent to check your sitemaps and resubmit the one that changed. It lists every sitemap Google knows with the last read date and errors, then asks before it changes anything. Removing an old sitemap from Search Console doesn't touch the file on your site.
+
+    <Frame caption="With Writes on, submitting a sitemap waits for your Approve">
+      <img src="/images/how-to/indexing-sitemap.png" alt="AI Marketer panel listing three sitemaps with a request to approve submitting the products sitemap" />
+    </Frame>
+  </Step>
+  <Step title="Let new articles get submitted on their own">
+    If Ryze publishes articles for you, every time one goes live it finds your sitemap through robots.txt and submits the one that lists the new article. It skips a page set to `noindex` or one that doesn't open, and about 30 minutes later it checks that the page is live. See [Programmatic SEO](/seo/programmatic).
+
+    If something went wrong, the article shows **Published with warnings.** at the top with the reason and a **Resubmit sitemap** button.
+
+    <Frame caption="An article that went live, but its sitemap wasn't submitted">
+      <img src="/images/how-to/indexing-article-warning.png" alt="Article page marked Published with issues and a warning that Search Console is disconnected, with a Resubmit sitemap button" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Approvals and Autopilot
+
+- **Reading is free to run:** sitemap lists, URL Inspection and search data never change anything.
+- **Submitting and removing sitemaps** are changes. They follow the approvals button in the message box: on **Writes** (**Approve write & delete**) the agent waits for **Approve**; on **Skip** it acts on its own. See [Tool approvals](/agent/chat#tool-approvals).
+- **On autopilot:** click **Every month** on **Indexation audit** to make it a [scheduled task](/agent/schedules) with the result by email or Slack. The card then shows **Active** and **Manage**.
+
+## What you get
+
+- The pages Google hasn't indexed, with Google's own reason for each, not a guess
+- A clear split between one-off pages and template-wide problems
+- Sitemaps kept current and stale ones removed, after your approval
+- New articles submitted to Google automatically, with a warning if that failed
+
+## If it didn't work
+
+- **Sitemap submission fails or is skipped.** The connected Google login needs **Owner** or **Full** permission on the property. If the card shows **Reconnect needed**, click **Reconnect**.
+- **"Search Console rejected the sitemap".** The selected property doesn't match the site, for example `https://www.` versus a different prefix. Click **View** on the integration and change the **Site**, or use a Domain property.
+- **A page is still not indexed after a week.** Submitting a sitemap tells Google about a page; it doesn't force indexing. Improve the page and its internal links, then request indexing in Search Console.
+- **Numbers look old.** Search Console reports with a 2–3 day delay, so a page published today won't show up yet.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I get my pages indexed by Google faster?">
+    Make sure the page is in a sitemap Google reads, isn't blocked by `noindex` or robots.txt, and gets links from pages Google already crawls. Ryze checks the first two, resubmits the sitemap and can add internal links; for one urgent page, use **Request indexing** in Search Console.
+  </Accordion>
+  <Accordion title="Does mobile-first indexing change how my pages rank on desktop?">
+    Google indexes the mobile version of your pages and uses it for both mobile and desktop results. If content or links are missing on mobile, they don't count anywhere. Ask the agent to inspect a page: URL Inspection shows the last crawl and the canonical Google chose.
+  </Accordion>
+  <Accordion title="How quickly does Perplexity index new pages?">
+    Perplexity and other AI search engines run their own crawlers, and Search Console doesn't cover them. What Ryze checks is whether your robots.txt blocks them: Technical Audit flags **AI crawler blocked in robots.txt**, including PerplexityBot. See [How to get recommended by ChatGPT and AI Overviews with Ryze](/how-to/get-recommended-by-chatgpt-ai-overviews).
+  </Accordion>
+  <Accordion title="Can Ryze click Request indexing for me?">
+    No. That button is only in Search Console. Ryze inspects the page, finds the reason it isn't indexed and tells you which pages are worth requesting.
+  </Accordion>
+  <Accordion title="Does this cost credits?">
+    The audit and chat requests are agent work and use credits like any task. Automatic sitemap submission after an article is published is part of publishing. See [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Fix technical SEO errors" icon="wrench" href="/how-to/fix-technical-seo-errors">
+    Canonicals, broken pages and robots.txt fixed on your site.
+  </Card>
+  <Card title="Publish SEO articles on autopilot" icon="newspaper" href="/how-to/seo-articles-on-autopilot">
+    New articles written, published and submitted to Google.
+  </Card>
+</CardGroup>

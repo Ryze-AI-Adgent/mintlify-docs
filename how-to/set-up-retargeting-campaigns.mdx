@@ -1,0 +1,151 @@
+---
+title: "How to set up retargeting campaigns with Ryze"
+sidebarTitle: "Set up retargeting campaigns"
+description: "Ryze builds a Meta retargeting campaign staged by intent — product viewers, add-to-carts and checkout abandoners — with a message per stage, frequency caps and exclusions, created paused for your review."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads, Agency or Shopify CRO plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+People who already visited your site are the cheapest buyers to win back, but only if each of them sees the right ad and nobody sees it twenty times. Make sure Meta receives your site events, then run the **Create retargeting campaign** template: Ryze splits visitors by intent, checks which stages have enough people to be worth running, writes a message for each and creates the campaign **paused** in your ad account.
+
+<CardGroup cols={3}>
+  <Card title="1. Track" icon="bullseye">
+    Meta sees views, carts and purchases.
+  </Card>
+  <Card title="2. Build" icon="wand-magic-sparkles">
+    One template, staged by intent.
+  </Card>
+  <Card title="3. Approve" icon="circle-check">
+    Check it, then switch it on.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Meta Ads](/integrations/meta-ads) | Where the audiences, campaign, ad sets and ads are created. Admin access lets Ryze make changes | Yes |
+| [Ryze Pixel](/paid-ads/ryze-pixel) | Sends product views, add-to-carts and purchases to Meta server-side, so the audiences fill up | If Meta doesn't receive these events yet |
+| [Shopify](/integrations/shopify) or [WooCommerce](/integrations/woocommerce) | Products, prices and orders the ads and exclusions are built from | Recommended for stores |
+
+## Steps
+
+<Steps>
+  <Step title="Connect Meta Ads">
+    Open **Integrations**, pick **Advertising** and connect **Meta Ads**. If you have several ad accounts, pick the one for this site — see [Multiple accounts](/integrations/multiple-accounts).
+  </Step>
+  <Step title="Make sure Meta sees your visitors">
+    Retargeting audiences are built from events your site sends to Meta: product views, add-to-carts, started checkouts and purchases. For a store, run **Check that purchases are tracked** from the **Online store** collection in **Templates** for a quick check, or follow [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking).
+
+    If the events don't reach Meta, install [Ryze Pixel](/paid-ads/ryze-pixel), open its **Destinations** tab, click **Add destination** and pick **Meta Ads**. Choose your ad account and a dataset — or **Create new "Ryze Pixel"** — then click **Enable destination**. Standard events such as `view_content`, `add_to_cart`, `initiate_checkout` and `purchase` are sent as Meta's own events.
+
+    <Frame caption="Ryze Pixel → Add destination → Meta Ads">
+      <img src="/images/how-to/retarget-pixel.png" alt="Add destination dialog with Meta Ads selected, an ad account, a dataset choice and the Enable destination button" />
+    </Frame>
+
+    <Warning>
+    If the Shopify Facebook & Instagram app already sends these events to Meta server-side, adding the Meta destination counts them twice. Keep one of the two.
+    </Warning>
+  </Step>
+  <Step title="Ask before anything is created">
+    At the bottom of the message box on **Home**, click the approvals button and choose **Approve write & delete**. The button shows **Writes**: the agent reads freely but asks before it creates anything in your ad account. See [Tool approvals](/agent/chat#tool-approvals).
+  </Step>
+  <Step title="Run Create retargeting campaign">
+    Open **AI Marketer → Templates**, pick the **Ads** chip and type `retarget` in the search. On **Create retargeting campaign**, click the arrow next to **Run** and choose **Run once**.
+
+    <Frame caption="Templates → Ads: Create retargeting campaign with the Run menu open">
+      <img src="/images/how-to/retarget-tpl.png" alt="Templates page with the Ads chip, the search retarget and the Create retargeting campaign card with Run once in its menu" />
+    </Frame>
+
+    The collections for your type of business have their own version. In **Online store** (Ads) it's **Bring back cart abandoners** — 3, 7 and 14-day windows and three ads: a reminder, social proof and an offer. **SaaS** has **Retarget trial users who went quiet**, and **Services** has **Retarget people who visited and left**, with ads built on a case study.
+  </Step>
+  <Step title="Review the plan">
+    The agent opens in a side panel. It reads your Meta pixel and store data, then lays out each stage: the audience and its window, how many people are in it, the message, the daily budget, the frequency and the exclusions. A stage with too few people for its own ad set is merged into the next one instead of spending on a tiny audience.
+
+    <Frame caption="The agent's plan: stages by intent, audience sizes, a message per stage and exclusions">
+      <img src="/images/how-to/retarget-plan.png" alt="Agent panel with a retargeting plan: viewers, add-to-cart and checkout stages with audience sizes, messages, daily budgets, exclusions and frequency" />
+    </Frame>
+
+    Change anything by replying in plain words — "make the window 30 days", "no discount, free shipping only", "$10 a day for viewers".
+
+    <RunInRyze label="Or ask in your own words" prompt="Build a Meta retargeting campaign for people who viewed products or added to cart in the last 14 days and did not buy. Size each audience from my pixel, exclude buyers from the last 30 days, write one ad per stage, cap frequency and create it paused for my review." />
+  </Step>
+  <Step title="Approve the build">
+    Reply "yes". Because approvals are on **Writes**, the panel shows **Agent wants to run N tools** — click **Review** to see each call, or **Approve all**. The agent creates the website audiences, the campaign, ad sets and ads in your Meta account, all paused.
+
+    <Frame caption="The agent asks before it creates anything in Meta">
+      <img src="/images/how-to/retarget-approve.png" alt="Agent panel with the approval bar: Review, Deny all and Approve all for creating a paused retargeting campaign" />
+    </Frame>
+  </Step>
+  <Step title="Switch it on">
+    Look the campaign over in Meta Ads Manager and turn it on there — or tell the agent "activate the retargeting campaign".
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+- On **Writes**, every create, edit or pause waits for your click. On **Skip**, the agent acts on its own — fine once you trust it, not for the first build.
+- Retargeting audiences are small, so they tire fast. Add **Catch tired ads before they waste money** from **Templates → Ads** and click its main button to repeat it weekly; it changes nothing until you approve. Once a month, **Stop my ad sets bidding against each other** checks that your retargeting and prospecting ad sets don't overlap.
+- For a weekly retargeting check, ask in chat and Ryze sets up a [scheduled task](/agent/schedules) that reports by email or Slack:
+
+<RunInRyze label="Prompt" prompt="Create a scheduled task every Monday: split my Meta spend and ROAS into cold and retargeting campaigns, flag retargeting frequency that is too high, and tell me which warm audiences I'm missing — site visitors, add-to-carts or checkout abandoners." />
+
+## What you get
+
+- A Meta retargeting campaign with a separate audience and message for each intent stage
+- Only the stages your traffic can support, with buyers and overlapping stages excluded
+- Frequency caps and budgets sized to your audiences, everything paused until you say so
+- A weekly check that flags tired ads and over-saturated audiences
+
+## If it didn't work
+
+- **The audiences are tiny or empty.** Meta isn't receiving your site events. Check them with [How to check your conversion tracking with Ryze](/how-to/check-conversion-tracking) and add the Meta destination in [Ryze Pixel](/paid-ads/ryze-pixel).
+- **The agent can't create anything.** Your Meta connection needs Admin access on the ad account — see [Meta Ads](/integrations/meta-ads).
+- **The agent created things without asking.** The approvals button is on **Skip**. Switch it to **Approve write & delete**.
+- **Events look doubled in Meta.** Both the Shopify app and Ryze Pixel send them. Keep one.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I set up Facebook retargeting with custom audiences?">
+    Website custom audiences are built from your pixel events — product views, add-to-carts, checkouts. **Create retargeting campaign** creates one audience per stage, excludes recent buyers and earlier stages so people never see two ads, and creates the campaign paused. You don't need to build the audiences by hand in Ads Manager.
+  </Accordion>
+  <Accordion title="How do I use the Meta pixel for retargeting?">
+    The pixel has to send the events your audiences are built from. Ryze Pixel forwards them server-side through the Conversions API, so ad blockers and browser limits drop fewer of them. Once Meta receives them, the template sizes each audience from your real numbers.
+  </Accordion>
+  <Accordion title="Do privacy changes still let me retarget?">
+    Yes, but browsers and ad blockers lose part of the events a browser-only pixel sends, so audiences come out smaller than your real traffic. Server-side delivery through [Ryze Pixel](/paid-ads/ryze-pixel) keeps more of them. If your site needs consent first, the pixel can hold every event until the visitor agrees.
+  </Accordion>
+  <Accordion title="Can Ryze retarget on Google Ads?">
+    The retargeting templates are built for Meta. With [Google Ads](/integrations/google-ads) connected, the agent can create audience lists in Google Ads, including Customer Match lists, and use them in your campaigns — ask in chat and approve each change.
+  </Accordion>
+  <Accordion title="What about LinkedIn retargeting?">
+    LinkedIn website retargeting needs the LinkedIn Insight Tag on your site. With LinkedIn Ads connected in **Integrations**, the agent reads your campaigns and audiences and builds LinkedIn campaigns as drafts — for example **Reach decision makers on LinkedIn** in the **Services** collection.
+  </Accordion>
+  <Accordion title="Can I do this from Claude or ChatGPT?">
+    Yes. Connect Ryze to [Claude](/claude/connect) or [ChatGPT](/chatgpt/connect) and paste the same prompt there.
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Recover abandoned carts" icon="cart-shopping" href="/how-to/recover-abandoned-carts">
+    Cart emails in Klaviyo plus Meta ads for shoppers who left.
+  </Card>
+  <Card title="First sales from Meta ads" icon="rocket" href="/how-to/first-sales-from-meta-ads">
+    Your first prospecting campaign, built paused.
+  </Card>
+  <Card title="Create and refresh ad creatives" icon="image" href="/how-to/create-and-refresh-ad-creatives">
+    New angles before retargeting ads get tired.
+  </Card>
+  <Card title="Stop wasting ad spend" icon="scissors" href="/how-to/stop-wasting-ad-spend">
+    Cut ads that spend without selling.
+  </Card>
+</CardGroup>

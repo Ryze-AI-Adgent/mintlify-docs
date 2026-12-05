@@ -1,0 +1,140 @@
+---
+title: "How to track cost per booked call with Ryze"
+sidebarTitle: "Track cost per booked call"
+description: "Connect your ad accounts, CallRail and Calendly, check that calls are counted as conversions, and get cost per booked call by source every month."
+---
+
+import { RunInRyze } from "/snippets/run-in-ryze.jsx";
+
+<Info>
+**Workflow** · Paid Ads or Agency plan · about 15 minutes to set up · Updated Dec 2026
+</Info>
+
+## Short answer
+
+Connect Google Ads and Meta Ads plus the tools where calls happen: CallRail for phone calls, Calendly for booked meetings. Check that every call and form is counted once, then run **Cost per booked call** (or **Cost per booked job, not per click** for a local business) and set it to repeat every month. Cost per click and cost per lead look fine right up until you see which sources never book.
+
+<CardGroup cols={3}>
+  <Card title="1. Connect" icon="plug">
+    Ads, CallRail and Calendly.
+  </Card>
+  <Card title="2. Check tracking" icon="crosshairs">
+    Every call and form counted once.
+  </Card>
+  <Card title="3. Measure" icon="calendar-check">
+    Cost per booked call, every month.
+  </Card>
+</CardGroup>
+
+## What you need
+
+| Connect | Why | Required |
+|---|---|---|
+| [Google Ads](/integrations/google-ads) | Spend by campaign and keyword, and the conversion actions that count calls | Yes, if you run Google |
+| [Meta Ads](/integrations/meta-ads) | Spend by campaign and ad set | Yes, if you run Meta |
+| [CallRail](/integrations/callrail) | Phone calls by source, campaign and keyword, with tracking numbers and call summaries | Yes, if people call you |
+| Calendly | Booked meetings with their UTM source, no-shows and cancellations | Yes, if people book online |
+| [HubSpot](/integrations/hubspot) or [Zoho CRM](/integrations/zoho-crm) | Which calls became customers | Optional |
+| [Google Business Profile](/integrations/google-business-profile) | Calls from your Google listing | Optional, for a local business |
+
+## Steps
+
+<Steps>
+  <Step title="Connect call tracking and booking">
+    Open **Integrations** in the sidebar and search for **CallRail**. Click **Connect**, paste the key from **CallRail → Settings → Integrations → API Keys** into **API key** and click **Continue**, then pick the **Account** the agent reads calls from. Calendly connects the same way with a personal access token. It sits under **CRM**, CallRail under **Analytics**. Google Ads and Meta Ads are under **Advertising**.
+
+    <Frame caption="Integrations → CallRail: connect with an API key">
+      <img src="/images/how-to/bookedcall-connect.png" alt="Connect CallRail dialog with the API key field and the Continue button" />
+    </Frame>
+
+    Call summaries and transcripts come through only if Conversation Intelligence is on your CallRail plan. Without it the agent still sees every call, its source and its tracking number.
+  </Step>
+  <Step title="Check that calls are counted as conversions">
+    Cost per booked call is only as good as the call tracking under it. Open **Templates**, find **More calls from people nearby** in the banner at the top and click **Explore 27 tasks**. That opens the **Local business** collection; scroll down to **Website**. On **Check that calls and forms are tracked**, click the arrow on the main button and choose **Run once**.
+
+    The agent compares the calls and form submissions you actually received in the last 14 days with what Google Ads and your analytics counted. It reads your Google Ads conversion actions to find calls that are missing or counted twice, and names the cause of each gap. It gives you the exact fix and changes nothing until you approve.
+
+    <Frame caption="Templates → Local business → Website: Run once is in the button's menu">
+      <img src="/images/how-to/bookedcall-local-website.png" alt="Website shelf of the Local business collection with the Run menu open on Check that calls and forms are tracked" />
+    </Frame>
+
+    For a wider check of every pixel and goal, see [How to check your conversion tracking](/how-to/check-conversion-tracking).
+  </Step>
+  <Step title="Run cost per booked call">
+    Pick the task that matches how customers reach you. Both are under **What matters most** in their collection on **Templates**:
+
+    - **Services → Cost per booked call** (Calendly and Google Ads). Bookings from the last 30 days are matched to the campaigns, keywords and organic sources that produced them, with cost per booked call and show-up rate for each.
+    - **Local business → Cost per booked job, not per click** (CallRail and Google Ads). Calls and form leads from the last 30 days are matched to their sources, and the ones that turned into booked work are marked. If booked jobs aren't in your connected data, it uses leads as the stand-in and says so.
+
+    <Frame caption="Templates → Local business → What matters most">
+      <img src="/images/how-to/bookedcall-local.png" alt="Local business collection with Cost per booked job, not per click and its Run menu open" />
+    </Frame>
+
+    Click the arrow on the main button and choose **Run once**. The agent panel opens on the right. Both tasks end with where to move budget, as a proposal only.
+
+    <Frame caption="Example result: spend, bookings, show-up rate and cost per booked call by source">
+      <img src="/images/how-to/bookedcall-panel-result.png" alt="AI Marketer panel with a table of cost per booked call by source and a budget proposal" />
+    </Frame>
+
+    <RunInRyze label="Or ask in your own words" prompt="Using CallRail and Google Ads, show me cost per answered call and cost per booked call by campaign and keyword for the last 30 days. Leave out repeat callers and calls under 30 seconds." />
+  </Step>
+  <Step title="Compare Google and Meta on booked calls">
+    If you run both platforms, open **Services**, scroll to **Ads** and run **Compare Google and Meta for booked calls**. For the last 60 days it shows spend, leads, booked calls and cost per booked call for each platform and campaign. Then it proposes how to split next month's budget.
+  </Step>
+  <Step title="Put it on a monthly schedule">
+    Instead of **Run once**, click the main button **Every month** on **Cost per booked call** or **Cost per booked job, not per click**. Ryze sets it up as a [scheduled task](/agent/schedules) and sends the result by email or Slack. The card then shows **Active** and **Manage**.
+
+    For a weekly view of leads and calls, add **Leads and calls report** from **Templates → Ads** — the setup is in [How to get more leads](/how-to/get-more-leads).
+  </Step>
+</Steps>
+
+## Approvals and autopilot
+
+Reading Google Ads, Meta, CallRail and Calendly never changes them. Every task in this workflow ends with a proposal. A budget move, a new or fixed conversion action, or a tag on a CallRail call happens only when you ask for it. Whether the agent then asks first depends on the approvals button in the message box: **Skip** lets it act on its own, **Approve write & delete** asks before every change. See [Tool approvals](/agent/chat#tool-approvals).
+
+When a scheduled run finds a change that needs your sign-off, it files an approval card in **Home → Needs you** and the **Inbox** instead of acting — see [Inbox and approvals](/agent/approvals).
+
+## What you get
+
+- Cost per booked call (or booked job) for every campaign, keyword and organic source, not cost per click
+- Show-up rate by source, so cheap bookings that never show up stop looking good
+- Calls and forms that tracking missed or counted twice, with the fix for each
+- A monthly budget proposal toward the sources that fill the calendar
+
+## If it didn't work
+
+- **Bookings show up with no source.** Your booking links carry no UTM tags. Add `utm_source` and `utm_campaign` to the Calendly link in every ad and run the task again.
+- **Calls are missing from the report.** CallRail isn't connected, or the wrong **Account** is saved. Open the CallRail card, click **View**, pick the account and click **Save**.
+- **Google Ads shows more conversions than real calls.** A conversion action probably counts clicks on the phone number or a page view. Run **Check that calls and forms are tracked**.
+- **The agent names the wrong ad account.** With several accounts connected, it uses the one with the most activity in the last 30 days and names it at the start. Tell it which one to use, or set a default in [Multiple accounts](/integrations/multiple-accounts).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I set up call conversion tracking in Google Ads?">
+    Run **Check that calls and forms are tracked**. The agent lists your Google Ads conversion actions and compares them with the calls you actually received. Then it tells you what's missing — for example, calls from ads that are never counted, or a call action that isn't set as primary — with the exact fix. Nothing changes until you approve.
+  </Accordion>
+  <Accordion title="How does call tracking with dynamic number insertion work?">
+    Your call tracking tool shows each visitor a different phone number depending on where they came from, so every call can be traced back to its source, campaign and keyword. Ryze doesn't swap numbers itself. It reads your CallRail tracking numbers and calls with their source, and uses them to work out cost per call and per booked call.
+  </Accordion>
+  <Accordion title="Can Ryze count calls from my Google Business Profile?">
+    Yes, as call clicks: people who tapped the call button on your listing. With Google Business Profile connected, the local **Weekly report** includes calls against the previous week. Calls from the listing have no ad cost, so they appear next to your paid sources rather than in cost per booked call. Local features need the Traffic Printer plan or the Local package — see [How to rank higher on Google Maps](/how-to/rank-higher-google-maps).
+  </Accordion>
+  <Accordion title="What if my bookings aren't in Calendly or CallRail?">
+    Connect the CRM where you record jobs, such as [HubSpot](/integrations/hubspot) or [Zoho CRM](/integrations/zoho-crm), and ask the agent to use it for booked work. Without booking data, **Cost per booked job, not per click** uses leads as the stand-in and tells you so in one line.
+  </Accordion>
+  <Accordion title="Do these tasks use credits?">
+    Yes, like any agent work, including scheduled runs — see [Credits](/agent/credits).
+  </Accordion>
+</AccordionGroup>
+
+## Next workflows
+
+<CardGroup cols={2}>
+  <Card title="Get more leads" icon="phone" href="/how-to/get-more-leads">
+    Lead campaigns, fast follow-up and a weekly leads report.
+  </Card>
+  <Card title="Lower customer acquisition cost" icon="arrow-trend-down" href="/how-to/lower-customer-acquisition-cost">
+    Cut what costs most per customer, source by source.
+  </Card>
+</CardGroup>
